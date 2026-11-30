@@ -73,7 +73,7 @@ Each inscription form checks for duplicates before INSERT by querying for matchi
 
 ## Resultados del campeonato
 
-`resultados.html` muestra el Campeonato TNS y los resultados de cada fecha a partir de JSON estáticos en `resultados/2026/` (sin Supabase). Para publicar una fecha nueva: crear `fecha-N.json` a partir del PDF oficial (mismo formato que las anteriores) y agregar `N` en `index.json`. El home toma de ahí el podio (top 3) del campeonato. Totales, posiciones y lastre se copian del PDF, no se calculan. Los PDFs fuente van en `pdfs/` (ignorado por git). La última fecha de la temporada lleva `"final": true`: resultados.html oculta el lastre y muestra el campeón, y el home muestra el banner de fin de temporada (`#temporadaFin`). Los pilotos pueden tener `evento` (puntos por presencia en la coronación) y puntajes con decimales.
+`resultados.html` muestra el Campeonato TNS y los resultados de cada fecha a partir de JSON estáticos en `resultados/2026/` (sin Supabase). Para publicar una fecha nueva: crear `fecha-N.json` a partir del PDF oficial (mismo formato que las anteriores) y agregar `N` en `index.json`. El home toma de ahí el podio (top 3) del campeonato. Totales, posiciones y lastre se copian del PDF, no se calculan. Los PDFs fuente van en `pdfs/` (ignorado por git). La última fecha de la temporada lleva `"final": true`: resultados.html oculta el lastre y muestra el campeón, y el home muestra el banner de fin de temporada (`#temporadaFin`, con el nombre completo del campo `campeon`) y el sello "Campeonato finalizado" sobre el calendario. Los pilotos pueden tener `evento` (puntos por presencia en la coronación) y puntajes con decimales.
 
 ## Reglamentos
 

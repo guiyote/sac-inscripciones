@@ -382,6 +382,16 @@
     /* FECHAS */
     .fechas-section { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 2.5rem; }
     .table-wrap-fechas { border: 1px solid #333; border-radius: 2px; overflow-x: auto; }
+    .fechas-wrap { position: relative; }
+    .sello-final {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-9deg);
+      pointer-events: none; white-space: nowrap; padding: 0.3rem 1rem;
+      border: 2px solid rgba(204,0,0,0.55); border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 800;
+      letter-spacing: 4px; text-transform: uppercase; color: rgba(230,40,40,0.6);
+      background: rgba(26,26,26,0.35);
+    }
+    .sello-final[hidden] { display: none; }
     .table-wrap-fechas table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .table-wrap-fechas thead th { background: #222; padding: 0.6rem 1rem; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #777; border-bottom: 1px solid #333; }
     .table-wrap-fechas tbody tr { border-bottom: 1px solid #252525; }
@@ -415,16 +425,17 @@
     .temporada-fin[hidden] { display: none; }
     .tf-card {
       position: relative; overflow: hidden; display: flex; align-items: center; gap: 1.1rem;
-      padding: 1.1rem 1.3rem; border: 1px solid rgba(250,204,21,0.35); border-left: 4px solid #facc15; border-radius: 2px;
+      padding: 1.4rem 1.5rem; border: 1px solid rgba(250,204,21,0.35); border-left: 4px solid #facc15; border-radius: 2px;
       background: linear-gradient(100deg, rgba(250,204,21,0.13), var(--gris-medio) 65%);
       color: var(--blanco); text-decoration: none;
     }
-    .tf-copa { flex-shrink: 0; width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center; background: rgba(250,204,21,0.15); border: 1px solid rgba(250,204,21,0.4); }
-    .tf-copa svg { width: 1.7rem; height: 1.7rem; stroke: #facc15; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tf-copa { flex-shrink: 0; width: 4rem; height: 4rem; box-shadow: 0 0 22px rgba(250,204,21,0.2); border-radius: 50%; display: grid; place-items: center; background: rgba(250,204,21,0.15); border: 1px solid rgba(250,204,21,0.4); }
+    .tf-copa svg { width: 2.1rem; height: 2.1rem; stroke: #facc15; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .tf-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
     .tf-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #facc15; }
-    .tf-campeon { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.05; }
-    .tf-campeon .tf-num { font-size: 0.6em; color: var(--texto-muted); margin-right: 0.35rem; vertical-align: middle; }
+    .tf-campeon { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.9rem, 5.5vw, 2.7rem); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1; text-shadow: 0 0 18px rgba(250,204,21,0.25); }
+    .tf-campeon .tf-num { font-size: 0.5em; color: var(--texto-muted); margin-right: 0.4rem; vertical-align: middle; text-shadow: none; }
+    .tf-titulo { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.05rem, 2.8vw, 1.3rem); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #facc15; }
     .tf-detalle { font-size: 0.85rem; color: #bbb; }
     .tf-despedida { flex-shrink: 0; text-align: right; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; line-height: 1.1; }
     .tf-despedida span { display: block; font-size: 0.72rem; letter-spacing: 2px; color: var(--texto-muted); }
@@ -433,7 +444,8 @@
     @media (max-width: 640px) {
       .temporada-fin { padding: 1rem 1rem 0; }
       .tf-card { flex-wrap: wrap; gap: 0.8rem; padding: 1rem; }
-      .tf-copa { width: 2.6rem; height: 2.6rem; }
+      .tf-copa { width: 3rem; height: 3rem; }
+      .tf-copa svg { width: 1.6rem; height: 1.6rem; }
       .tf-despedida { flex-basis: 100%; text-align: left; padding-top: 0.7rem; border-top: 1px solid #3a3a3a; }
       .tf-despedida span, .tf-despedida strong { display: inline; }
       .tf-despedida strong { font-size: 1.1rem; margin-left: 0.35rem; }
@@ -524,8 +536,9 @@
         <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
       </div>
       <div class="tf-body">
-        <span class="tf-eyebrow">Campeón TNS 2026</span>
+        <span class="tf-eyebrow">Turismo Nacional SAC · Temporada 2026</span>
         <span class="tf-campeon"><span class="tf-num" id="tfNum"></span><span id="tfPiloto"></span></span>
+        <span class="tf-titulo">es el campeón TNS 2026</span>
         <span class="tf-detalle" id="tfDetalle"></span>
       </div>
       <div class="tf-despedida">
@@ -689,11 +702,14 @@
 
   <div class="fechas-section">
     <p class="section-label">Calendario TNS 2026</p>
-    <div class="table-wrap-fechas">
-      <table>
-        <thead><tr><th>Nº</th><th>Fecha</th><th>Estado</th></tr></thead>
-        <tbody id="tbodyFechas"></tbody>
-      </table>
+    <div class="fechas-wrap">
+      <div class="table-wrap-fechas">
+        <table>
+          <thead><tr><th>Nº</th><th>Fecha</th><th>Estado</th></tr></thead>
+          <tbody id="tbodyFechas"></tbody>
+        </table>
+      </div>
+      <div class="sello-final" id="selloFinal" hidden>Campeonato finalizado</div>
     </div>
   </div>
 
@@ -842,11 +858,12 @@
           const campeon = top[0];
           const segundo = top[1];
           document.getElementById('tfNum').textContent = `#${campeon.n}`;
-          document.getElementById('tfPiloto').textContent = campeon.piloto;
+          document.getElementById('tfPiloto').textContent = ultima.campeon || campeon.piloto;
           document.getElementById('tfDetalle').textContent = `${fmt(campeon.total)} puntos` +
             (segundo ? ` · ${fmt(campeon.total - segundo.total)} de ventaja sobre el 2º` : '') +
             ' · ¡Felicitaciones!';
           document.getElementById('temporadaFin').hidden = false;
+          document.getElementById('selloFinal').hidden = false;
         }
       } catch (e) {
         console.error(e);
