@@ -1,0 +1,31 @@
+{
+  "fecha": 6,
+  "label": "28 de Noviembre",
+  "lugar": "Salto",
+  "final": true,
+  "categorias": [
+    {
+      "id": "TNS",
+      "nombre": "Turismo Nacional SAC",
+      "campeonato": true,
+      "nota": "Fecha de coronación: puntaje x1,5 en clasificación, series y carrera, más 5 puntos por presencia en el evento.",
+      "pilotos": [
+        { "n": 333, "piloto": "PARENTINI, J.",  "pres": 5,    "evento": 5, "clasif": ["3", 1.5],   "s1": ["2", 7.5],   "s2": ["-", 0],     "carrera": ["3", 25.5],           "etapa": 44.5, "total": 163.5, "pos": 1,  "lastre": 0 },
+        { "n": 434, "piloto": "BORBA, L.",      "pres": 5,    "evento": 5, "clasif": ["2", 3],     "s1": ["-", 0],     "s2": ["1", 9],     "carrera": ["2", 30],             "etapa": 52,   "total": 141,   "pos": 2,  "lastre": 0 },
+        { "n": 144, "piloto": "PARENTINI, A.",  "pres": 5,    "evento": 5, "clasif": ["12", 0],    "s1": ["-", 0],     "s2": ["5", 3],     "carrera": ["4", 21],             "etapa": 34,   "total": 141,   "pos": 3,  "lastre": 0 },
+        { "n": 134, "piloto": "ZORRILLA, M.",   "pres": 5,    "evento": 5, "clasif": ["6", 0],     "s1": ["-", 0],     "s2": ["2", 7.5],   "carrera": ["8", 6],     "vr": 1, "etapa": 24.5, "total": 138.5, "pos": 4,  "lastre": 0 },
+        { "n": 113, "piloto": "PEREZ, F.",      "pres": 5,    "evento": 5, "clasif": ["4", 0],     "s1": ["-", 0],     "s2": ["3", 6],     "carrera": ["-", 0],              "etapa": 16,   "total": 119,   "pos": 5,  "lastre": 0 },
+        { "n": 222, "piloto": "SILVA, C.",      "pres": 5,    "evento": 5, "clasif": ["1", 4.5],   "s1": ["1", 9],     "s2": ["-", 0],     "carrera": ["1", 37.5],           "etapa": 61,   "total": 115,   "pos": 6,  "lastre": 0 },
+        { "n": 289, "piloto": "GALLINO, E.",    "pres": 5,    "evento": 5, "clasif": ["5", 0],     "s1": ["3", 6],     "s2": ["-", 0],     "carrera": ["5", 16.5],           "etapa": 32.5, "total": 106.5, "pos": 7,  "lastre": 0 },
+        { "n": 999, "piloto": "SEVERO, A.",     "pres": 5,    "evento": 5, "clasif": ["11", 0],    "s1": ["5", 3],     "s2": ["-", 0],     "carrera": ["-", 0],              "etapa": 13,   "total": 102,   "pos": 8,  "lastre": 0 },
+        { "n": 1,   "piloto": "FREITAS, F.",    "pres": null, "evento": 0, "clasif": ["N/P", 0],   "s1": ["N/P", 0],   "s2": ["N/P", 0],   "carrera": ["N/P", 0],            "etapa": 0,    "total": 99,    "pos": 9,  "lastre": 0 },
+        { "n": 261, "piloto": "BISIO, R.",      "pres": 5,    "evento": 0, "clasif": ["7", 0],     "s1": ["4", 4.5],   "s2": ["-", 0],     "carrera": ["6", 12],             "etapa": 21.5, "total": 88.5,  "pos": 10, "lastre": 0 },
+        { "n": 110, "piloto": "NOBILE, L.",     "pres": 5,    "evento": 0, "clasif": ["8", 0],     "s1": ["-", 0],     "s2": ["4", 4.5],   "carrera": ["-", 0],              "etapa": 9.5,  "total": 59.5,  "pos": 11, "lastre": 0 },
+        { "n": 123, "piloto": "LIBONATTI, A.",  "pres": 5,    "evento": 5, "clasif": ["9", 0],     "s1": ["-", 0],     "s2": ["-", 0],     "carrera": ["7", 9],              "etapa": 19,   "total": 32,    "pos": 12, "lastre": 0 },
+        { "n": 101, "piloto": "LIBONATTI, L.",  "pres": null, "evento": 0, "clasif": ["N/P", 0],   "s1": ["N/P", 0],   "s2": ["N/P", 0],   "carrera": ["N/P", 0],            "etapa": 0,    "total": 21,    "pos": 13, "lastre": 0 },
+        { "n": 166, "piloto": "BORBA, E.",      "pres": 5,    "evento": 5, "clasif": ["10", 0],    "s1": ["-", 0],     "s2": ["6", 1.5],   "carrera": ["9", 3],              "etapa": 14.5, "total": 14.5,  "pos": 14, "lastre": 0 },
+        { "n": 195, "piloto": "RODRIGUEZ, R.",  "pres": null, "evento": 0, "clasif": ["N/P", 0],   "s1": ["N/P", 0],   "s2": ["N/P", 0],   "carrera": ["N/P", 0],            "etapa": 0,    "total": 11,    "pos": 15, "lastre": 0 }
+      ]
+    }
+  ]
+}

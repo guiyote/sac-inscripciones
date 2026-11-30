@@ -192,6 +192,13 @@
     tr.podio-2 .col-pos { color: #d4d4d8; }
     tr.podio-3 .col-pos { color: #d97706; }
     tr.lider { background: rgba(204,0,0,0.06); }
+    .campeon { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1rem; padding: 0.9rem 1.1rem; border: 1px solid rgba(250,204,21,0.35); border-left: 4px solid #facc15; border-radius: 6px; background: linear-gradient(90deg, rgba(250,204,21,0.12), transparent 75%); }
+    .campeon > div { display: flex; flex-direction: column; min-width: 0; }
+    .campeon-copa { font-size: 2rem; line-height: 1; }
+    .campeon-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #facc15; }
+    .campeon-nombre { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: #fff; line-height: 1.15; }
+    .campeon-nombre .num { font-size: 1rem; color: #bbb; margin-right: 0.4rem; }
+    .campeon-pts { font-size: 0.82rem; color: #bbb; }
     tr.lider .fija { background: #221a1a; }
 
     .piloto { font-weight: 600; }
@@ -321,6 +328,9 @@
 
     function ordinal(n) { return `${n}ª`; }
 
+    // Puntos con coma decimal (la fecha de coronación suma medios puntos)
+    function fmt(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+
     async function cargarJSON(path) {
       const res = await fetch(BASE + path, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`${path}: ${res.status}`);
@@ -334,17 +344,18 @@
         return `<span class="p-esp${pos === 'DES' ? ' des' : ''}">${esc(ESPECIALES[pos] || pos)}</span>`;
       }
       return `<span class="p-pos">${pos}º</span>` +
-        (pts > 0 ? `<span class="p-pts suma">+${pts}</span>` : '');
+        (pts > 0 ? `<span class="p-pts suma">+${fmt(pts)}</span>` : '');
     }
 
-    function referencias() {
+    function referencias(conEvento) {
       return `<p class="referencias">
         <strong>Sin mín. vtas.</strong> no completó el mínimo de vueltas ·
         <strong>N/P</strong> no participó ·
         <strong>N/L</strong> no largó ·
         <strong>DES</strong> descalificado ·
         <span class="vr">VR</span> vuelta rápida (+1) ·
-        <strong>Pres.</strong> puntos por presentación
+        <strong>Pres.</strong> puntos por presentación${conEvento ? ` ·
+        <strong>Evento</strong> puntos por presencia en el evento de coronación` : ''}
       </p>`;
     }
 
@@ -352,7 +363,9 @@
     // Mismo orden y columnas que el PDF oficial: en categorías de campeonato los pilotos van
     // por posición en el campeonato (no por resultado de la carrera).
     function renderFecha(f) {
+      const conEvento = f.categorias.some(c => c.pilotos.some(p => 'evento' in p));
       const bloques = f.categorias.map(cat => {
+        const evCol = cat.pilotos.some(p => 'evento' in p);
         const filas = cat.pilotos.map(p => {
           const pos = cat.campeonato ? String(p.pos) : p.carrera[0];
           const posTxt = p.invitado || !esNum(pos) ? '–' : `${pos}º`;
@@ -360,20 +373,23 @@
           const pres = p.pres === null ? '<span class="p-nulo">–</span>'
             : p.pres === 'INV' ? '<span class="p-esp">Invit.</span>'
             : `<span class="p-pts suma">+${p.pres}</span>`;
+          const evento = !evCol ? ''
+            : `<td>${p.evento ? `<span class="p-pts suma">+${fmt(p.evento)}</span>` : '<span class="p-nulo">–</span>'}</td>`;
           const camp = cat.campeonato
-            ? `<td class="col-total">${p.invitado ? '–' : p.total}</td>
-            <td class="col-lastre">${p.lastre ? `${p.lastre} kg` : '<span class="p-nulo">–</span>'}</td>`
+            ? `<td class="col-total">${p.invitado ? '–' : fmt(p.total)}</td>` + (f.final ? ''
+              : `<td class="col-lastre">${p.lastre ? `${p.lastre} kg` : '<span class="p-nulo">–</span>'}</td>`)
             : '';
           return `<tr${podio}>
             <td class="fija fija-1 col-pos">${posTxt}</td>
             <td class="fija fija-2 izq"><span class="num">#${p.n}</span><span class="piloto">${esc(p.piloto)}</span>${p.invitado ? '<span class="inv-tag">Invitado</span>' : ''}</td>
             <td>${pres}</td>
+            ${evento}
             <td>${celdaInstancia(p.clasif)}</td>
             <td>${celdaInstancia(p.s1)}</td>
             <td>${celdaInstancia(p.s2)}</td>
             <td>${celdaInstancia(p.carrera)}</td>
             <td>${p.vr ? '<span class="vr">VR</span>' : ''}</td>
-            <td class="col-pts">${p.etapa}</td>
+            <td class="col-pts">${fmt(p.etapa)}</td>
             ${camp}
           </tr>`;
         }).join('');
@@ -389,13 +405,14 @@
                 <th class="fija fija-1" title="${cat.campeonato ? 'Posición en el campeonato' : 'Posición en la carrera'}">Pos</th>
                 <th class="fija fija-2 izq">Piloto</th>
                 <th>Pres.</th>
+                ${evCol ? '<th title="Presencia en el evento de coronación">Evento</th>' : ''}
                 <th>Clasif.</th>
                 <th>Serie 1</th>
                 <th>Serie 2</th>
                 <th>Carrera</th>
                 <th>VR</th>
                 <th title="Puntos obtenidos en la fecha">Pts fecha</th>
-                ${cat.campeonato ? '<th title="Puntos acumulados en el campeonato">Total</th><th title="Lastre para la próxima fecha">Lastre próx.</th>' : ''}
+                ${cat.campeonato ? '<th title="Puntos acumulados en el campeonato">Total</th>' + (f.final ? '' : '<th title="Lastre para la próxima fecha">Lastre próx.</th>') : ''}
               </tr></thead>
               <tbody>${filas}</tbody>
             </table>
@@ -404,7 +421,7 @@
         </section>`;
       }).join('');
 
-      return bloques + referencias();
+      return bloques + referencias(conEvento);
     }
 
     // ---------- Vista: campeonato ----------
@@ -441,28 +458,38 @@
         const celdasFechas = porFecha.map(m => {
           const r = m[p.n];
           if (!r || r.carrera[0] === 'N/P') return '<td class="col-fecha"><span class="p-nulo">–</span></td>';
-          return `<td class="col-fecha">${r.etapa}</td>`;
+          return `<td class="col-fecha">${fmt(r.etapa)}</td>`;
         }).join('');
 
-        const dif = i === 0 ? '' : `−${lider.total - p.total}`;
+        const dif = i === 0 ? '' : `−${fmt(lider.total - p.total)}`;
 
         return `<tr${clases ? ` class="${clases}"` : ''}>
           <td class="fija fija-1 col-pos">${p.pos}º${mov}</td>
           <td class="fija fija-2 izq"><span class="num">#${p.n}</span><span class="piloto">${esc(p.piloto)}</span></td>
           ${celdasFechas}
-          <td class="col-total">${p.total}</td>
+          <td class="col-total">${fmt(p.total)}</td>
           <td class="col-dif">${dif}</td>
-          <td class="col-lastre">${p.lastre ? `${p.lastre} kg` : '<span class="p-nulo">–</span>'}</td>
+          ${ultima.final ? '' : `<td class="col-lastre">${p.lastre ? `${p.lastre} kg` : '<span class="p-nulo">–</span>'}</td>`}
         </tr>`;
       }).join('');
 
       const thFechas = FECHAS.map(f => `<th title="${esc(f.label)}">F${f.fecha}</th>`).join('');
 
+      const campeon = ultima.final ? `<div class="campeon">
+          <span class="campeon-copa" aria-hidden="true">🏆</span>
+          <div>
+            <span class="campeon-label">Campeón TNS 2026</span>
+            <span class="campeon-nombre"><span class="num">#${lider.n}</span>${esc(lider.piloto)}</span>
+            <span class="campeon-pts">${fmt(lider.total)} puntos · ${fmt(lider.total - tabla[1].total)} de ventaja</span>
+          </div>
+        </div>` : '';
+
       return `<section class="bloque">
         <div class="bloque-titulo">
           <h2>Campeonato TNS 2026</h2>
-          <span class="meta">Tras la ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}</span>
+          <span class="meta">${ultima.final ? `Posiciones finales · ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}` : `Tras la ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}`}</span>
         </div>
+        ${campeon}
         <div class="table-wrap">
           <table>
             <thead><tr>
@@ -471,7 +498,7 @@
               ${thFechas}
               <th>Total</th>
               <th>Dif.</th>
-              <th title="Lastre para la próxima fecha">Lastre próx.</th>
+              ${ultima.final ? '' : '<th title="Lastre para la próxima fecha">Lastre próx.</th>'}
             </tr></thead>
             <tbody>${filas}</tbody>
           </table>
@@ -479,8 +506,8 @@
         <p class="referencias">
           <strong>F1…F${ultima.fecha}</strong> puntos obtenidos en cada fecha ·
           <strong>Dif.</strong> puntos detrás del líder ·
-          <strong>▲▼</strong> cambio de posición respecto a la fecha anterior ·
-          <strong>Lastre próx.</strong> kg de lastre para la próxima fecha
+          <strong>▲▼</strong> cambio de posición respecto a la fecha anterior${ultima.final ? '' : ` ·
+          <strong>Lastre próx.</strong> kg de lastre para la próxima fecha`}
         </p>
       </section>`;
     }
