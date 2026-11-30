@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAC - Inscripciones</title>
+  <title>SAC - Salto Automóvil Club</title>
   <meta name="description" content="Salto Automóvil Club · Autódromo de Salto. Inscripciones, resultados y reglamentos del campeonato 2026.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sac.uy/">
@@ -99,53 +99,6 @@
       color: var(--texto-muted);
     }
 
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, var(--gris) 0%, var(--gris-medio) 100%);
-      padding: 1.75rem 2rem 1.5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--rojo);
-    }
-
-    .hero-eyebrow {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--rojo);
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 0.95;
-      letter-spacing: 2px;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--rojo);
-    }
-
-    .hero-sub {
-      color: var(--texto-muted);
-      font-size: 1rem;
-      letter-spacing: 1px;
-    }
-
     /* STRIPE decorativa */
     .stripe {
       height: 6px;
@@ -173,6 +126,12 @@
       color: var(--texto-muted);
       margin-bottom: 1rem;
       text-align: center;
+    }
+
+    .section-label em {
+      font-style: normal;
+      color: var(--rojo);
+      font-weight: 600;
     }
 
     .cards {
@@ -373,7 +332,6 @@
     @media (max-width: 600px) {
       header { padding: 0 1rem; }
       .header-title span { display: none; }
-      .hero { padding: 2.5rem 1rem 2rem; }
       .cards-section { padding: 2rem 1rem 3rem; }
       .cards { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
       footer { padding: 1rem; }
@@ -523,11 +481,6 @@
     </div>
   </header>
 
-  <div class="hero">
-    <h1><em>Inscripciones</em></h1>
-    <p class="hero-sub">Seleccioná tu categoría para inscribirte</p>
-  </div>
-
   <div class="stripe"></div>
 
   <div class="temporada-fin" id="temporadaFin" hidden>
@@ -549,7 +502,7 @@
   </div>
 
   <div class="cards-section">
-    <p class="section-label">Categorías disponibles</p>
+    <p class="section-label"><em>Inscripciones</em> · Categorías disponibles</p>
     <div class="cards">
 
       <a class="card" id="card-karting" href="karting.html">
