@@ -196,8 +196,9 @@
           <span class="hint-doc">Ej: Cédula, DNI, Registro Geral</span>
         </div>
         <div class="field">
-          <label for="celular">Celular <span class="opt">(opcional)</span></label>
-          <input type="text" id="celular" placeholder="Ej: 099 123 456">
+          <label for="celular">Celular <span class="req">*</span></label>
+          <input type="text" id="celular" placeholder="Ej: 099 123 456" required>
+          <span class="hint-doc">Para coordinar la entrega</span>
         </div>
         <div class="field">
           <label for="departamento">Departamento <span class="req">*</span></label>
@@ -323,7 +324,7 @@
         fecha_carrera: document.getElementById('fecha_carrera').value || null,
         nombre: document.getElementById('nombre').value.trim(),
         cedula: document.getElementById('cedula').value.trim(),
-        celular: document.getElementById('celular').value.trim() || null,
+        celular: document.getElementById('celular').value.trim(),
         departamento: document.getElementById('departamento').value || null,
         ...cantidades,
       };
