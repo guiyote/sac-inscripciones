@@ -112,6 +112,14 @@
     .badge-bonificado { background: rgba(45,212,191,0.15); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.3); }
     .badge-sin-solicitar { background: rgba(136,136,136,0.12); color: var(--texto-muted); border: 1px solid rgba(136,136,136,0.25); }
     .badge-cantidad { background: rgba(249,115,22,0.12); color: #fdba74; border: 1px solid rgba(249,115,22,0.3); }
+    .pedido-linea { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; margin-bottom: 0.3rem; }
+    .pedido-linea:last-child { margin-bottom: 0; }
+    .pedido-baja > span { text-decoration: line-through; opacity: 0.5; }
+    .btn-alta-pedido { background: transparent; border: 1px solid rgba(0,180,80,0.4); color: #4ade80; border-radius: 3px; padding: 0.1rem 0.45rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+    .btn-alta-pedido:hover { background: rgba(0,180,80,0.12); }
+    .pedido-detalle { font-size: 0.75rem; color: var(--texto-muted); }
+    .btn-baja-pedido { background: transparent; border: 1px solid rgba(204,0,0,0.4); color: #f87171; border-radius: 3px; padding: 0.1rem 0.45rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+    .btn-baja-pedido:hover { background: rgba(204,0,0,0.15); }
     .pedido-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
 
     .btn-pago-mov { border: none; border-radius: 2px; padding: 0.25rem 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: rgba(22,163,74,0.2); color: #4ade80; border: 1px solid rgba(22,163,74,0.4); }
@@ -498,30 +506,23 @@
     </div>
   </div>
 
-  <!-- Pedidos de inscripción -->
+  <!-- Pedidos de autopartes (autopartes.html) -->
   <div class="section-block">
     <div class="section-header">
-      <h2>Pedidos de pilotos — al inscribirse</h2>
+      <h2>Pedidos de autopartes</h2>
     </div>
     <div class="filter-row">
       <div class="filter-group">
         <label>Fecha de carrera</label>
         <select id="filtroPedidoFecha">
           <option value="">Todas las fechas</option>
+          <option value="sin-fecha">Sin fecha</option>
           <option value="2026-04-26">1º — 25/26 Abril</option>
           <option value="2026-06-14">2º — 13/14 Junio</option>
           <option value="2026-08-09">3º — 8/9 Agosto</option>
           <option value="2026-09-20">4º — 19/20 Setiembre</option>
           <option value="2026-10-25">5º — 24/25 Octubre</option>
           <option value="2026-11-21">6º — 27/28 Noviembre</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>Categoría</label>
-        <select id="filtroPedidoCat">
-          <option value="">TNS y TMZ</option>
-          <option value="TNS">Solo TNS</option>
-          <option value="TMZ">Solo TMZ</option>
         </select>
       </div>
       <div class="filter-group">
@@ -534,20 +535,29 @@
           <option value="cantidad">Cantidad distinta</option>
         </select>
       </div>
+      <div class="filter-group">
+        <label>Bajas</label>
+        <select id="filtroPedidoBaja">
+          <option value="activos">Activos</option>
+          <option value="bajas">Dados de baja</option>
+          <option value="todos">Todos</option>
+        </select>
+      </div>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>Piloto</th><th>Categoría</th><th>Fecha carrera</th><th>Inscripto el</th>
-          <th>Gomas (u)</th><th>Pastillas (caja)</th><th>Discos (par)</th>
+          <th>Piloto</th><th>Celular</th><th>Fecha carrera</th><th>Pedido el</th>
+          <th>Gomas (u)</th><th>Pastillas (caja)</th><th>Discos (par)</th><th>Difusores (u)</th>
         </tr></thead>
-        <tbody id="tbodyPedidos"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody>
+        <tbody id="tbodyPedidos"><tr><td colspan="8" class="empty">Cargando...</td></tr></tbody>
       </table>
     </div>
     <div style="margin-top:1rem;background:var(--gris-medio);border:1px solid var(--borde);border-radius:2px;padding:1rem 1.5rem;display:flex;gap:2.5rem;flex-wrap:wrap">
       <div><span style="font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texto-muted)">Total gomas</span><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800" id="pedidoTotalGomas">—</div></div>
       <div><span style="font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texto-muted)">Total pastillas</span><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800" id="pedidoTotalPastillas">—</div></div>
       <div><span style="font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texto-muted)">Total discos</span><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800" id="pedidoTotalDiscos">—</div></div>
+      <div><span style="font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texto-muted)">Total difusores</span><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800" id="pedidoTotalDifusores">—</div></div>
     </div>
   </div>
 
@@ -1179,40 +1189,77 @@
     return `<td><div class="pedido-item"><span>${cantidad}</span>${estado.map(e => `<span class="badge ${e.cls}">${e.label}</span>`).join('')}</div></td>`;
   }
 
+  // Pedidos de autopartes: se agrupan por piloto + fecha (un piloto puede hacer varios pedidos)
+  const PEDIDO_ITEMS = [
+    { campo: 'cantidad_gomas',     re: /cubiert/i,  total: 'pedidoTotalGomas' },
+    { campo: 'cantidad_pastillas', re: /pastilla/i, total: 'pedidoTotalPastillas' },
+    { campo: 'cantidad_discos',    re: /disco/i,    total: 'pedidoTotalDiscos' },
+    { campo: 'cantidad_difusores', re: /difusor/i,  total: 'pedidoTotalDifusores' },
+  ];
+
+  const PEDIDO_ABREV = { cantidad_gomas: 'gom.', cantidad_pastillas: 'past.', cantidad_discos: 'disc.', cantidad_difusores: 'dif.' };
+
+  // Cada pedido del grupo: fecha, detalle y botón de baja (solo admin)
+  function lineaPedido(p) {
+    const detalle = PEDIDO_ITEMS.filter(it => p[it.campo]).map(it => `${p[it.campo]} ${PEDIDO_ABREV[it.campo]}`).join(' · ');
+    const nombre = (p.nombre || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const boton = !esAdmin ? ''
+      : p.baja
+        ? `<button class="btn-alta-pedido" title="Reactivar este pedido" onclick="cambiarBajaPedido('${p.id}', '${nombre}', '${fmtDate(p.created_at)}', false)">Alta</button>`
+        : `<button class="btn-baja-pedido" title="Dar de baja este pedido" onclick="cambiarBajaPedido('${p.id}', '${nombre}', '${fmtDate(p.created_at)}', true)">Baja</button>`;
+    return `<div class="pedido-linea${p.baja ? ' pedido-baja' : ''}"><span>${fmtDate(p.created_at)}</span><span class="pedido-detalle">${detalle}</span>${boton}</div>`;
+  }
+
+  async function cambiarBajaPedido(id, nombre, fecha, baja) {
+    if (!esAdmin) return;
+    const accion = baja ? 'dar de baja' : 'dar de alta';
+    if (!confirm(`¿${accion.charAt(0).toUpperCase() + accion.slice(1)} el pedido de ${nombre} del ${fecha}?`)) return;
+    const { error } = await sb.from('pedidos_autopartes').update({ baja }).eq('id', id);
+    if (error) { alert(`No se pudo ${accion} el pedido.`); console.error(error); return; }
+    await cargarPedidos();
+  }
+
   async function cargarPedidos() {
     const filtroFecha = document.getElementById('filtroPedidoFecha').value;
-    const filtroCat = document.getElementById('filtroPedidoCat').value;
     const filtroEstado = document.getElementById('filtroPedidoEstado').value;
+    const filtroBaja = document.getElementById('filtroPedidoBaja').value;
 
-    let q = sb.from('inscripciones_turismo')
-      .select('nombre, categoria, fecha_carrera, created_at, cantidad_gomas, cantidad_pastillas, cantidad_discos')
-      .eq('baja', false)
-      .order('fecha_carrera').order('nombre');
+    let q = sb.from('pedidos_autopartes')
+      .select('id, nombre, cedula, celular, fecha_carrera, created_at, cantidad_gomas, cantidad_pastillas, cantidad_discos, cantidad_difusores, baja')
+      .order('created_at');
 
-    if (filtroFecha) q = q.eq('fecha_carrera', filtroFecha);
-    if (filtroCat) q = q.eq('categoria', filtroCat);
+    if (filtroFecha === 'sin-fecha') q = q.is('fecha_carrera', null);
+    else if (filtroFecha) q = q.eq('fecha_carrera', filtroFecha);
+    if (filtroBaja === 'activos') q = q.eq('baja', false);
+    else if (filtroBaja === 'bajas') q = q.eq('baja', true);
 
-    const [{ data }, { data: salidasData }, devueltoPorSalida] = await Promise.all([
+    const [{ data, error }, { data: salidasData }, devueltoPorSalida] = await Promise.all([
       q,
       sb.from('stock_movimientos').select('id, piloto, fecha_carrera, articulo_id, cantidad, pago_confirmado').eq('tipo', 'salida'),
       cargarDevueltoPorSalida(),
     ]);
+    if (error) console.error(error);
     const salidas = salidasData || [];
+    const arts = PEDIDO_ITEMS.map(it => articulos.find(a => it.re.test(a.nombre)));
 
-    const artGomas = articulos.find(a => /cubiert/i.test(a.nombre));
-    const artPastillas = articulos.find(a => /pastilla/i.test(a.nombre));
-    const artDiscos = articulos.find(a => /disco/i.test(a.nombre));
+    // Agrupar por piloto (nombre normalizado) + fecha, sumando cantidades
+    const grupos = new Map();
+    for (const r of (data || [])) {
+      const key = normalizeNombre(r.nombre) + '|' + (r.fecha_carrera || '');
+      if (!grupos.has(key)) {
+        grupos.set(key, { nombre: r.nombre, celular: r.celular, fecha_carrera: r.fecha_carrera || null, pedidos: [], cant: PEDIDO_ITEMS.map(() => 0) });
+      }
+      const g = grupos.get(key);
+      if (r.celular) g.celular = r.celular;
+      g.pedidos.push(r);
+      if (!r.baja) PEDIDO_ITEMS.forEach((it, i) => { g.cant[i] += r[it.campo] || 0; });
+    }
 
     // Estado de cada ítem; con filtro de estado se muestran los pilotos con algún ítem en ese estado
-    const rows = (data || [])
-      .filter(r => r.cantidad_gomas || r.cantidad_pastillas || r.cantidad_discos)
-      .map(r => ({ ...r,
-        estGomas: estadoPedidoItem(r.nombre, r.fecha_carrera, artGomas, r.cantidad_gomas, salidas, devueltoPorSalida),
-        estPastillas: estadoPedidoItem(r.nombre, r.fecha_carrera, artPastillas, r.cantidad_pastillas, salidas, devueltoPorSalida),
-        estDiscos: estadoPedidoItem(r.nombre, r.fecha_carrera, artDiscos, r.cantidad_discos, salidas, devueltoPorSalida),
-      }))
-      .filter(r => !filtroEstado || [r.estGomas, r.estPastillas, r.estDiscos]
-        .some(est => est && est.some(e => e.key === filtroEstado)));
+    const rows = [...grupos.values()]
+      .map(g => ({ ...g, est: g.cant.map((c, i) => estadoPedidoItem(g.nombre, g.fecha_carrera, arts[i], c, salidas, devueltoPorSalida)) }))
+      .filter(r => !filtroEstado || r.est.some(est => est && est.some(e => e.key === filtroEstado)))
+      .sort((a, b) => (a.fecha_carrera || '9999').localeCompare(b.fecha_carrera || '9999') || a.nombre.localeCompare(b.nombre));
 
     const tbody = document.getElementById('tbodyPedidos');
     const FECHAS = {
@@ -1223,26 +1270,22 @@
     };
 
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin pedidos</td></tr>';
-      document.getElementById('pedidoTotalGomas').textContent = '—';
-      document.getElementById('pedidoTotalPastillas').textContent = '—';
-      document.getElementById('pedidoTotalDiscos').textContent = '—';
+      tbody.innerHTML = '<tr><td colspan="8" class="empty">Sin pedidos</td></tr>';
+      PEDIDO_ITEMS.forEach(it => { document.getElementById(it.total).textContent = '—'; });
       return;
     }
 
     tbody.innerHTML = rows.map(r => `<tr>
       <td>${val(r.nombre)}</td>
-      <td><span class="badge ${r.categoria === 'TNS' ? 'badge-tns' : 'badge-tmz'}">${r.categoria}</span></td>
-      <td>${FECHAS[r.fecha_carrera] || r.fecha_carrera}</td>
-      <td>${fmtDate(r.created_at)}</td>
-      ${celdaPedido(r.cantidad_gomas, r.estGomas)}
-      ${celdaPedido(r.cantidad_pastillas, r.estPastillas)}
-      ${celdaPedido(r.cantidad_discos, r.estDiscos)}
+      <td>${val(r.celular)}</td>
+      <td>${r.fecha_carrera ? (FECHAS[r.fecha_carrera] || r.fecha_carrera) : 'Sin fecha'}</td>
+      <td>${r.pedidos.map(lineaPedido).join('')}</td>
+      ${r.cant.map((c, i) => celdaPedido(c, r.est[i])).join('')}
     </tr>`).join('');
 
-    document.getElementById('pedidoTotalGomas').textContent = rows.reduce((s,r) => s + (r.cantidad_gomas || 0), 0) || '—';
-    document.getElementById('pedidoTotalPastillas').textContent = rows.reduce((s,r) => s + (r.cantidad_pastillas || 0), 0) || '—';
-    document.getElementById('pedidoTotalDiscos').textContent = rows.reduce((s,r) => s + (r.cantidad_discos || 0), 0) || '—';
+    PEDIDO_ITEMS.forEach((it, i) => {
+      document.getElementById(it.total).textContent = rows.reduce((s, r) => s + r.cant[i], 0) || '—';
+    });
   }
 
   async function cargarArticulos() {
@@ -1780,7 +1823,7 @@
   document.getElementById('filtroDeudasFecha').addEventListener('change', cargarDeudas);
 
   // Filtros pedidos
-  ['filtroPedidoFecha','filtroPedidoCat','filtroPedidoEstado'].forEach(id => {
+  ['filtroPedidoFecha','filtroPedidoEstado','filtroPedidoBaja'].forEach(id => {
     document.getElementById(id).addEventListener('change', cargarPedidos);
   });
 

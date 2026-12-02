@@ -39,6 +39,8 @@ Inscription tables (public INSERT via anon key, SELECT only for authenticated):
 - `inscripciones_turismo` — same base columns + categoria (TNS; TMZ ya no corre desde 2027, queda solo en datos históricos), numero_auto, marca_modelo, nombre_concurrente, nombre_equipo, cantidad_gomas, cantidad_pastillas, cantidad_discos
 - `inscripciones_regularidad` — nombre_piloto, fecha_nacimiento_piloto, nombre_navegante, fecha_nacimiento_navegante, marca, modelo, anio, numero_auto, con_recargo, es_socio
 
+- `pedidos_autopartes` — pedidos de materiales desde `autopartes.html` (categoría siempre TNS): fecha_carrera (NULL = "sin fecha", para armar/reparar el auto), nombre, cedula, celular, departamento, cantidad_gomas, cantidad_pastillas, cantidad_discos, cantidad_difusores, baja. Un piloto puede hacer varios pedidos; stock.html ("Pedidos de autopartes") los agrupa por piloto + fecha y cruza con las salidas de stock. Las columnas `cantidad_*` de `inscripciones_turismo` quedan solo como historial 2026. La página y la card del home se habilitan con `configuracion.inscripciones_autopartes`.
+
 Stock tables (authenticated only):
 - `stock_articulos` — fixed 4 items (Pastillas $120, Cubiertas $60, Discos $70, Difusores TNS $120), `stock_actual` is a legacy aggregate; real stock is in `stock_por_ubicacion`
 - `stock_ubicaciones` — 3 warehouses: Todo Truck, André Lafon, El Revoltijo

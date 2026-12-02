@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S35C30JVN2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S35C30JVN2');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAC - Autopartes TNS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rojo: #CC0000; --rojo-oscuro: #990000;
+      --gris: #1a1a1a; --gris-medio: #2d2d2d; --gris-campo: #222;
+      --blanco: #ffffff; --texto-muted: #888; --borde: #3a3a3a;
+    }
+    body { font-family: 'Barlow', sans-serif; background: var(--gris); color: var(--blanco); min-height: 100vh; }
+
+    header {
+      background: var(--gris); border-bottom: 3px solid var(--rojo);
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between;
+      height: 70px; position: sticky; top: 0; z-index: 100;
+    }
+    .header-logo { display: flex; align-items: center; gap: 1rem; }
+    .logo-circle {
+      width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+      flex-shrink: 0; text-decoration: none; display: block;
+    }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .header-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; line-height: 1.2; }
+    .header-title span { display: block; font-size: 0.7rem; font-weight: 400; letter-spacing: 3px; color: var(--texto-muted); }
+    .back-link { display: flex; align-items: center; gap: 0.4rem; color: var(--texto-muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; transition: color 0.15s; }
+    .back-link:hover { color: var(--blanco); }
+    .back-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .page-header { background: var(--gris-medio); border-bottom: 1px solid var(--borde); padding: 2.5rem 2rem; text-align: center; }
+    .page-cat { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rojo); margin-bottom: 0.5rem; }
+    .page-header h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
+    .page-header p { margin-top: 0.75rem; color: var(--texto-muted); font-size: 0.9rem; }
+
+    .form-wrap { max-width: 620px; margin: 2.5rem auto; padding: 0 1.5rem 4rem; }
+    .form-section { margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--borde); }
+    .field { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #bbb; margin-bottom: 0.5rem; }
+    label .req { color: var(--rojo); margin-left: 2px; }
+    label .opt { color: var(--texto-muted); font-weight: 400; font-size: 0.7rem; letter-spacing: 1px; margin-left: 4px; text-transform: none; }
+    .hint-doc { display: block; font-size: 0.75rem; color: #E67E22; margin-top: 0.35rem; text-transform: none; letter-spacing: normal; }
+
+    input[type="text"], input[type="date"], input[type="number"], select {
+      width: 100%; background: var(--gris-campo); border: 1px solid var(--borde);
+      border-radius: 3px; padding: 0.75rem 1rem; color: var(--blanco);
+      font-family: 'Barlow', sans-serif; font-size: 1rem; outline: none; transition: border-color 0.15s;
+      appearance: none; -webkit-appearance: none;
+    }
+    input:focus, select:focus { border-color: var(--rojo); }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after { content: ''; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--texto-muted); pointer-events: none; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Radio categoria */
+    .radio-group { display: flex; gap: 1rem; }
+    .radio-item {
+      flex: 1; display: flex; align-items: center; gap: 0.75rem;
+      background: var(--gris-campo); border: 1px solid var(--borde);
+      border-radius: 3px; padding: 0.9rem 1rem; cursor: pointer; transition: border-color 0.15s;
+    }
+    .radio-item:hover { border-color: #555; }
+    .radio-item input[type="radio"] { width: 18px; height: 18px; accent-color: var(--rojo); cursor: pointer; flex-shrink: 0; }
+    .radio-item.checked { border-color: var(--rojo); background: rgba(204,0,0,0.06); }
+    .radio-label { font-size: 0.95rem; cursor: pointer; }
+    .radio-sub { display: block; font-size: 0.75rem; color: var(--texto-muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-top: 1px; }
+
+    .submit-btn { width: 100%; background: var(--rojo); color: var(--blanco); border: none; border-radius: 3px; padding: 1rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; margin-top: 2rem; transition: background 0.15s; }
+    .submit-btn:hover { background: var(--rojo-oscuro); }
+    .submit-btn:disabled { background: #555; cursor: not-allowed; }
+    .costo-info { background: #232323; border-left: 3px solid var(--rojo); border-radius: 3px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+    .costo-info-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--borde); }
+    .costo-row { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 0.35rem; color: #ccc; }
+    .costo-row strong { color: var(--blanco); font-size: 1.05rem; }
+    .costo-divider { border: none; border-top: 1px solid var(--borde); margin: 0.75rem 0; }
+    .costo-note { font-size: 0.72rem; color: var(--texto-muted); margin-top: 0.6rem; line-height: 1.5; }
+
+    .msg { display: none; padding: 1rem 1.25rem; border-radius: 3px; margin-top: 1rem; font-size: 0.9rem; line-height: 1.5; }
+    .msg.success { display: block; background: rgba(0,180,80,0.1); border: 1px solid rgba(0,180,80,0.4); color: #4ade80; }
+    .msg.error { display: block; background: rgba(204,0,0,0.1); border: 1px solid rgba(204,0,0,0.4); color: #f87171; }
+
+    footer { border-top: 1px solid #333; padding: 1.5rem 2rem; text-align: center; color: var(--texto-muted); font-size: 0.8rem; }
+
+    @media (max-width: 600px) {
+      header { padding: 0 1rem; }
+      .header-title { font-size: 0.9rem; letter-spacing: 1px; }
+      .header-title span { display: none; }
+      .page-header { padding: 1.75rem 1rem; }
+      .form-wrap { padding: 0 1rem 3rem; margin-top: 1.5rem; }
+      .submit-btn { font-size: 1rem; padding: 0.9rem; }
+    }
+      .material-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 480px) { .material-row { grid-template-columns: 1fr; } }
+    .unidad { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 0.7rem; }
+    .cat-fija { display: flex; align-items: center; justify-content: space-between; background: var(--gris-campo); border: 1px solid var(--rojo); border-radius: 3px; padding: 0.9rem 1rem; }
+    .cat-fija strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
+    .cat-fija span { font-size: 0.75rem; color: var(--texto-muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-logo">
+      <a href="index.html" class="logo-circle"><img src="logo.jpeg" alt="SAC"></a>
+      <div class="header-title">Salto Automóvil Club<span>Autódromo de Salto</span></div>
+    </div>
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Volver
+    </a>
+  </header>
+
+  <div class="page-header">
+    <div class="page-cat">Materiales del club</div>
+    <h1>Autopartes</h1>
+    <p>TNS</p>
+  </div>
+
+  <div id="adminBypassBanner" style="display:none;max-width:600px;margin:1rem auto 0;padding:0 1.5rem">
+    <div style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.4);border-radius:4px;padding:0.6rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fde047;text-align:center">Modo admin — pedidos cerrados para el público</div>
+  </div>
+
+  <div id="avisoCerrado" style="display:none;max-width:600px;margin:4rem auto;padding:0 1.5rem;text-align:center">
+    <div style="background:#2d2d2d;border:1px solid #3a3a3a;border-top:4px solid #CC0000;border-radius:2px;padding:2.5rem 2rem">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:0.75rem">Próximamente</div>
+      <p style="color:#888;font-size:0.95rem">Los pedidos de autopartes todavía no están habilitados.<br>Contactate con la organización para más información.</p>
+    </div>
+  </div>
+
+  <div id="formWrap" class="form-wrap">
+    <div class="costo-info">
+      <div class="costo-info-title">Materiales del club</div>
+      <div class="costo-row"><span>Pastillas <span class="unidad">(caja)</span></span><strong>U$S 120</strong></div>
+      <div class="costo-row"><span>Cubiertas <span class="unidad">(unidad)</span></span><strong>U$S 60</strong></div>
+      <div class="costo-row"><span>Discos de freno <span class="unidad">(par)</span></span><strong>U$S 70</strong></div>
+      <div class="costo-row"><span>Difusores</span><strong>U$S 120</strong></div>
+      <hr class="costo-divider">
+      <div class="costo-info-title" style="margin-top:0.25rem">Depósito bancario</div>
+      <div class="costo-note">BROU · Salto Automóvil Club<br>CA USD 001540985-00004</div>
+    </div>
+
+    <form id="formAutopartes">
+
+      <div class="form-section">
+        <div class="section-title">Fecha de la carrera</div>
+        <div class="field">
+          <label for="fecha_carrera">Fecha <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="fecha_carrera">
+              <option value="">Sin fecha — para armar o reparar el auto</option>
+              <option value="2026-04-26">1º fecha — 25/26 Abril 2026</option>
+              <option value="2026-06-14">2º fecha — 13/14 Junio 2026</option>
+              <option value="2026-08-09">3º fecha — 8/9 Agosto 2026</option>
+              <option value="2026-09-20">4º fecha — 19/20 Setiembre 2026</option>
+              <option value="2026-10-25">5º fecha — 24/25 Octubre 2026</option>
+              <option value="2026-11-21">6º fecha — 27/28 Noviembre 2026</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Categoría</div>
+        <div class="field">
+          <div class="cat-fija"><strong>TNS</strong><span>Turismo N SAC</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Datos del piloto</div>
+        <div class="field">
+          <label for="nombre">Nombre y apellido <span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+        </div>
+        <div class="field">
+          <label for="cedula">Documento de identidad <span class="req">*</span></label>
+          <input type="text" id="cedula" placeholder="Ej: 1234567-8" required>
+          <span class="hint-doc">Ej: Cédula, DNI, Registro Geral</span>
+        </div>
+        <div class="field">
+          <label for="celular">Celular <span class="opt">(opcional)</span></label>
+          <input type="text" id="celular" placeholder="Ej: 099 123 456">
+        </div>
+        <div class="field">
+          <label for="departamento">Departamento <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="departamento" required>
+              <option value="">Seleccioná...</option>
+              <option value="Artigas">Artigas</option>
+              <option value="Canelones">Canelones</option>
+              <option value="Cerro Largo">Cerro Largo</option>
+              <option value="Colonia">Colonia</option>
+              <option value="Durazno">Durazno</option>
+              <option value="Flores">Flores</option>
+              <option value="Florida">Florida</option>
+              <option value="Lavalleja">Lavalleja</option>
+              <option value="Maldonado">Maldonado</option>
+              <option value="Montevideo">Montevideo</option>
+              <option value="Paysandú">Paysandú</option>
+              <option value="Río Negro">Río Negro</option>
+              <option value="Rivera">Rivera</option>
+              <option value="Rocha">Rocha</option>
+              <option value="Salto">Salto</option>
+              <option value="San José">San José</option>
+              <option value="Soriano">Soriano</option>
+              <option value="Tacuarembó">Tacuarembó</option>
+              <option value="Treinta y Tres">Treinta y Tres</option>
+              <option value="Entre Ríos - ARG">Entre Ríos - ARG</option>
+              <option value="Rio Grande - BR">Rio Grande - BR</option>
+            </select>
+          </div>
+          <span class="hint-doc">Ej: Departamento, provincia, estado</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Logística — materiales a necesitar</div>
+        <div class="material-row">
+          <div class="field">
+            <label for="cantidad_gomas">Cubiertas <span class="unidad">(unidad)</span></label>
+            <input type="number" id="cantidad_gomas" min="0" max="25" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="cantidad_pastillas">Pastillas de freno <span class="unidad">(caja)</span></label>
+            <input type="number" id="cantidad_pastillas" min="0" max="25" placeholder="0">
+          </div>
+        </div>
+        <div class="material-row">
+          <div class="field">
+            <label for="cantidad_discos">Discos de freno <span class="unidad">(par)</span></label>
+            <input type="number" id="cantidad_discos" min="0" max="25" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="cantidad_difusores">Difusores <span class="unidad">(unidad)</span></label>
+            <input type="number" id="cantidad_difusores" min="0" max="25" placeholder="0">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Enviar pedido</button>
+      <div class="msg" id="msgBox"></div>
+
+    </form>
+  </div>
+
+  <footer>Salto Automóvil Club &mdash; Autódromo de Salto, Uruguay</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = 'https://qpveivsqkudlqjbxcxzh.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_H6Q0geOf0yqMVQ8MfCcr9Q_31LSQMVg';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Habilitado con el toggle "Autopartes" de inscripciones-config (configuracion.inscripciones_autopartes)
+    (async () => {
+      const { data } = await sb.from('configuracion').select('valor').eq('clave', 'inscripciones_autopartes').maybeSingle();
+      const cerrada = data?.valor !== 'true';
+      if (new URLSearchParams(window.location.search).get('admin') === '1') {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          if (cerrada) document.getElementById('adminBypassBanner').style.display = '';
+          return;
+        }
+      }
+      if (cerrada) {
+        document.getElementById('formWrap').style.display = 'none';
+        document.getElementById('avisoCerrado').style.display = '';
+      }
+    })();
+
+    const MATERIALES = [
+      ['cantidad_gomas', 'Cubiertas'],
+      ['cantidad_pastillas', 'Pastillas de freno'],
+      ['cantidad_discos', 'Discos de freno'],
+      ['cantidad_difusores', 'Difusores'],
+    ];
+
+    document.getElementById('formAutopartes').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const msgBox = document.getElementById('msgBox');
+      msgBox.className = 'msg';
+      msgBox.textContent = '';
+
+      const cantidades = {};
+      for (const [id, label] of MATERIALES) {
+        const v = parseInt(document.getElementById(id).value);
+        if (!isNaN(v) && (v < 0 || v > 25)) {
+          msgBox.className = 'msg error';
+          msgBox.textContent = `${label}: la cantidad tiene que estar entre 0 y 25.`;
+          return;
+        }
+        cantidades[id] = isNaN(v) || v === 0 ? null : v;
+      }
+      if (Object.values(cantidades).every(v => v === null)) {
+        msgBox.className = 'msg error';
+        msgBox.textContent = 'Indicá la cantidad de al menos un material.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      const payload = {
+        fecha_carrera: document.getElementById('fecha_carrera').value || null,
+        nombre: document.getElementById('nombre').value.trim(),
+        cedula: document.getElementById('cedula').value.trim(),
+        celular: document.getElementById('celular').value.trim() || null,
+        departamento: document.getElementById('departamento').value || null,
+        ...cantidades,
+      };
+
+      const { error } = await sb.from('pedidos_autopartes').insert([payload]);
+
+      if (error) {
+        msgBox.className = 'msg error';
+        msgBox.textContent = 'Hubo un error al enviar. Por favor intentá nuevamente.';
+        console.error(error);
+      } else {
+        msgBox.className = 'msg success';
+        msgBox.innerHTML = '¡Pedido enviado! Te contactamos para coordinar la entrega.<br><br>Para confirmar tu pago depositá a:<br><strong>BROU · Salto Automóvil Club</strong><br>CA USD 001540985-00004';
+        e.target.reset();
+        seleccionarFecha();
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Enviar pedido';
+    });
+
+    // Fechas: "Sin fecha" siempre disponible; las carreras se habilitan 30 días antes (igual que la inscripción)
+    function seleccionarFecha() {
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      const limite = new Date(hoy);
+      limite.setDate(limite.getDate() + 30);
+      // La 6ª fecha 2026 se guarda como 2026-11-21 pero se corre el 27/28 Nov
+      const FECHA_REAL = { '2026-11-21': '2026-11-28' };
+      const select = document.getElementById('fecha_carrera');
+      let primeraHabilitada = null;
+      Array.from(select.options).forEach(opt => {
+        if (!opt.value) return;
+        const fecha = new Date((FECHA_REAL[opt.value] || opt.value) + 'T00:00:00');
+        const habilitada = fecha >= hoy && fecha <= limite;
+        opt.disabled = !habilitada;
+        opt.style.color = habilitada ? '' : '#555';
+        if (habilitada && !primeraHabilitada) primeraHabilitada = opt;
+      });
+      (primeraHabilitada || select.options[0]).selected = true;
+    }
+    seleccionarFecha();
+  </script>
+</body>
+</html>

@@ -156,13 +156,6 @@
       <div class="costo-row"><span>TNS</span><span class="precios"><strong>$12.000</strong><strong>$10.000</strong></span></div>
       <div class="costo-note">Incluye transponder</div>
       <hr class="costo-divider">
-      <div class="costo-info-title" style="margin-top:0.25rem">Materiales del club</div>
-      <div class="costo-row"><span>Pastillas</span><strong>U$S 120</strong></div>
-      <div class="costo-row"><span>Cubiertas</span><strong>U$S 60</strong></div>
-      <div class="costo-row"><span>Discos de freno</span><strong>U$S 70</strong></div>
-      <div class="costo-row"><span>Difusores</span><strong>U$S 120</strong></div>
-      <div class="costo-note">Pago en pesos al tipo de cambio del día</div>
-      <hr class="costo-divider">
       <div class="costo-info-title" style="margin-top:0.25rem">Depósito bancario</div>
       <div class="costo-note">BROU · Salto Automóvil Club<br>CA $ 001540985-00003</div>
       <hr class="costo-divider">
@@ -291,24 +284,6 @@
         </div>
       </div>
 
-      <div class="form-section">
-        <div class="section-title">Logística — materiales a necesitar</div>
-        <div class="two-col">
-          <div class="field">
-            <label for="cantidad_gomas">Cubiertas <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.7rem">(unidad)</span></label>
-            <input type="number" id="cantidad_gomas" min="0" max="25" placeholder="0">
-          </div>
-          <div class="field">
-            <label for="cantidad_pastillas">Pastillas de freno <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.7rem">(caja)</span></label>
-            <input type="number" id="cantidad_pastillas" min="0" max="25" placeholder="0">
-          </div>
-        </div>
-        <div class="field" style="max-width: 50%;">
-          <label for="cantidad_discos">Discos de freno <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.7rem">(par)</span></label>
-          <input type="number" id="cantidad_discos" min="0" max="25" placeholder="0">
-        </div>
-      </div>
-
       <button type="submit" class="submit-btn" id="submitBtn">Enviar inscripción</button>
       <div class="msg" id="msgBox"></div>
 
@@ -387,15 +362,6 @@
         return;
       }
 
-      for (const [id, label] of [['cantidad_gomas', 'Cubiertas'], ['cantidad_pastillas', 'Pastillas de freno'], ['cantidad_discos', 'Discos de freno']]) {
-        const v = parseInt(document.getElementById(id).value);
-        if (!isNaN(v) && v > 25) {
-          msgBox.className = 'msg error';
-          msgBox.textContent = `${label}: el máximo permitido es 25.`;
-          return;
-        }
-      }
-
       const fecha_carrera = document.getElementById('fecha_carrera').value;
       const nombre = document.getElementById('nombre').value.trim();
       const numero_auto = document.getElementById('numero_auto').value.trim() || null;
@@ -442,11 +408,6 @@
 
       btn.textContent = 'Enviando...';
 
-      const toInt = (id) => {
-        const v = parseInt(document.getElementById(id).value);
-        return isNaN(v) ? null : v;
-      };
-
       const payload = {
         fecha_carrera,
         nombre,
@@ -459,9 +420,6 @@
         marca_modelo: document.getElementById('marca_modelo').value.trim() || null,
         nombre_concurrente: document.getElementById('nombre_concurrente').value.trim() || null,
         nombre_equipo: document.getElementById('nombre_equipo').value.trim() || null,
-        cantidad_gomas: toInt('cantidad_gomas'),
-        cantidad_pastillas: toInt('cantidad_pastillas'),
-        cantidad_discos: toInt('cantidad_discos'),
         con_recargo: calcularRecargo(fecha_carrera),
         es_socio: document.getElementById('es_socio').checked,
       };

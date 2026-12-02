@@ -520,7 +520,7 @@
         </div>
       </a>
 
-      <!-- Autopartes: placeholder "Próximamente" (sin link) hasta definir la funcionalidad -->
+      <!-- Autopartes: "Próximamente" hasta que se habilite en inscripciones-config; ahí pasa a linkear a autopartes.html -->
       <div class="card cerrada" id="card-autopartes" aria-disabled="true">
         <span class="badge-cerrado">Próximamente</span>
         <div class="card-icon">
@@ -877,9 +877,14 @@
       if (data?.valor !== 'true') return;
       const card = document.getElementById('card-autopartes');
       if (!card) return;
-      card.classList.remove('cerrada');
-      card.removeAttribute('aria-disabled');
-      card.querySelector('.badge-cerrado')?.remove();
+      const link = document.createElement('a');
+      link.className = 'card';
+      link.id = card.id;
+      link.href = 'autopartes.html';
+      link.innerHTML = card.innerHTML;
+      link.querySelector('.badge-cerrado')?.remove();
+      link.querySelector('.card-cta').innerHTML = 'Hacer pedido <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      card.replaceWith(link);
     })();
 
     (async () => {
