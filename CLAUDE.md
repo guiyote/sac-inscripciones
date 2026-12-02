@@ -35,9 +35,9 @@ The Supabase JS client is loaded from CDN via `<script>` tag.
 ## Database schema (Supabase / PostgreSQL)
 
 Inscription tables (public INSERT via anon key, SELECT only for authenticated):
-- `inscripciones_karting` — fecha_carrera, nombre, cedula, celular, departamento, fecha_nacimiento, cilindrada, numero_kart, con_recargo, transponder, pago_confirmado, pago_monto, pago_fecha, pago_medio, baja, baja_motivo. Solo para SHIFTER 200cc standard: motor_precintado, numero_motor, precinto_tapa_valvula, precinto_tapa_cilindro, precinto_tapa_encendido, precinto_carburador
-- `inscripciones_turismo` — same base columns + categoria (TNS/TMZ), numero_auto, marca_modelo, nombre_concurrente, nombre_equipo, cantidad_gomas, cantidad_pastillas, cantidad_discos
-- `inscripciones_regularidad` — nombre_piloto, fecha_nacimiento_piloto, nombre_navegante, fecha_nacimiento_navegante, marca, modelo, anio, numero_auto
+- `inscripciones_karting` — fecha_carrera, nombre, cedula, celular, departamento, fecha_nacimiento, cilindrada (incluye `Niños (hasta 14 años)`), numero_kart, con_recargo, es_socio, transponder, pago_confirmado, pago_monto, pago_fecha, pago_medio, baja, baja_motivo. Solo para SHIFTER 200cc standard: motor_precintado, numero_motor, precinto_tapa_valvula, precinto_tapa_cilindro, precinto_tapa_encendido, precinto_carburador
+- `inscripciones_turismo` — same base columns + categoria (TNS; TMZ ya no corre desde 2027, queda solo en datos históricos), numero_auto, marca_modelo, nombre_concurrente, nombre_equipo, cantidad_gomas, cantidad_pastillas, cantidad_discos
+- `inscripciones_regularidad` — nombre_piloto, fecha_nacimiento_piloto, nombre_navegante, fecha_nacimiento_navegante, marca, modelo, anio, numero_auto, con_recargo, es_socio
 
 Stock tables (authenticated only):
 - `stock_articulos` — fixed 4 items (Pastillas $120, Cubiertas $60, Discos $70, Difusores TNS $120), `stock_actual` is a legacy aggregate; real stock is in `stock_por_ubicacion`
@@ -66,6 +66,10 @@ The date selector in all inscription forms is pre-populated with these race week
 25-26 Apr · 13-14 Jun · 8-9 Aug · 19-20 Sep · 24-25 Oct · 27-28 Nov (Oct is diurna, Sat-Sun; Nov is nocturna, Fri-Sat — rescheduled from 20-21 Nov; DB value kept as `2026-11-21` so existing inscriptions stay linked)
 
 The current month's date is pre-selected dynamically in JS.
+
+## Precios 2027
+
+Por fecha, no socio / socio: TNS $12.000 / $10.000 · Karting $6.000 / $5.000 · Karting Niños (hasta 14 años) $1.000 fijo · Regularidad $3.000 / $2.000 · Trackday $4.000. Recargo tardío +$500 (después del jueves previo), salvo Karting Niños. El inscripto declara `es_socio` en el formulario (karting, turismo, regularidad; migración `sql/supabase_es_socio.sql`) y el admin lo verifica/corrige en "Modificar". Las tarifas viven en `montoEsperado()` de `admin.html`; inscripciones con `fecha_carrera` < 2027 siguen con tarifas 2026. Karting Niños no valida la edad por ahora (pendiente de definir).
 
 ## Duplicate prevention
 

@@ -96,6 +96,8 @@
     .badge { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 2px; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
     .badge-karting { background: rgba(204,0,0,0.15); color: #f87171; border: 1px solid rgba(204,0,0,0.3); }
     .badge-k-125 { background: rgba(59,130,246,0.12); color: #93c5fd; border: 1px solid rgba(59,130,246,0.25); }
+    .badge-k-ninos { background: rgba(34,197,94,0.12); color: #86efac; border: 1px solid rgba(34,197,94,0.25); }
+    .badge-socio { background: rgba(204,0,0,0.12); color: #ff8a8a; border: 1px solid rgba(204,0,0,0.3); margin-left: 0.35rem; font-size: 0.6rem; }
     .badge-k-preparados { background: rgba(168,85,247,0.12); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.25); }
     .badge-tns { background: rgba(59,130,246,0.12); color: #93c5fd; border: 1px solid rgba(59,130,246,0.25); }
     .badge-tmz { background: rgba(168,85,247,0.12); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.25); }
@@ -312,6 +314,7 @@
         <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
         <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
         <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
+        <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
       </select>
       <div id="eK_precintoWrap">
       <label>Motor precintado</label>
@@ -335,6 +338,11 @@
       </div>
       <label>Número de kart</label>
       <input type="text" id="eK_numero_kart">
+      <label>Socio</label>
+      <select id="eK_es_socio">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+      </select>
     </div>
 
     <!-- Turismo -->
@@ -376,6 +384,11 @@
       <input type="number" id="eT_cantidad_pastillas" min="0" step="1">
       <label>Cant. discos (pares)</label>
       <input type="number" id="eT_cantidad_discos" min="0" step="1">
+      <label>Socio</label>
+      <select id="eT_es_socio">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+      </select>
     </div>
 
     <!-- Regularidad -->
@@ -408,6 +421,11 @@
       <input type="text" id="eR_anio">
       <label>Número de auto</label>
       <input type="text" id="eR_numero_auto">
+      <label>Socio</label>
+      <select id="eR_es_socio">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+      </select>
     </div>
 
     <!-- Track Day -->
@@ -572,6 +590,7 @@
         <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
         <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
         <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
+        <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
       </select>
     </div>
     <div class="filter-group">
@@ -935,7 +954,7 @@
     else alert(error.message && error.message.includes('Cupo lleno') ? 'No hay cupo para ese día.' : 'Error al dar de alta. Intentá nuevamente.');
   }
 
-  const KART_CAT_ORDEN = ['SHIFTER 200cc standard', '2 Tiempos 125cc', 'Estacionarios, Shifter 200 preparados', 'LIBRE (2T, Estacionarios, Shifter 200 preparados)'];
+  const KART_CAT_ORDEN = ['SHIFTER 200cc standard', '2 Tiempos 125cc', 'Estacionarios, Shifter 200 preparados', 'Niños (hasta 14 años)', 'LIBRE (2T, Estacionarios, Shifter 200 preparados)'];
   function kartCatIndex(cat) {
     const i = KART_CAT_ORDEN.indexOf(cat);
     return i === -1 ? KART_CAT_ORDEN.length : i;
@@ -976,6 +995,7 @@
     if (cilindrada === '2 Tiempos 125cc') return 'badge-k-125';
     if (cilindrada === 'Estacionarios, Shifter 200 preparados') return 'badge-k-preparados';
     if (cilindrada === 'LIBRE (2T, Estacionarios, Shifter 200 preparados)') return 'badge-baja';
+    if (cilindrada === KART_CAT_NINOS) return 'badge-k-ninos';
     return 'badge-karting';
   }
 
@@ -990,10 +1010,25 @@
   }
 
   // Importe esperado de una inscripción pendiente (mismas tarifas que el botón Pago). Picadas online = anticipada
+  // Desde 2027: precio socio / no socio; recargo tardío +$500 (Karting Niños: precio fijo, sin recargo).
+  const KART_CAT_NINOS = 'Niños (hasta 14 años)';
+  const RECARGO_TARDIO = 500;
+  const PRECIOS_2027 = {
+    inscripciones_karting:     { noSocio: 6000,  socio: 5000 },
+    inscripciones_turismo:     { noSocio: 12000, socio: 10000 },
+    inscripciones_regularidad: { noSocio: 3000,  socio: 2000 },
+  };
   function montoEsperado(tabla, r) {
-    if (tabla === 'inscripciones_karting') return r.con_recargo ? 4500 : 4000;
-    if (tabla === 'inscripciones_turismo') return (r.categoria === 'TNS' ? 8000 : 6000) + (r.con_recargo ? 500 : 0);
-    if (tabla === 'inscripciones_regularidad') return r.con_recargo ? 2500 : 2000;
+    const recargo = r.con_recargo ? RECARGO_TARDIO : 0;
+    if (PRECIOS_2027[tabla] && (r.fecha_carrera || '') >= '2027') {
+      if (tabla === 'inscripciones_karting' && r.cilindrada === KART_CAT_NINOS) return 1000;
+      const p = PRECIOS_2027[tabla];
+      return (r.es_socio ? p.socio : p.noSocio) + recargo;
+    }
+    // Tarifas 2026
+    if (tabla === 'inscripciones_karting') return 4000 + recargo;
+    if (tabla === 'inscripciones_turismo') return (r.categoria === 'TNS' ? 8000 : 6000) + recargo;
+    if (tabla === 'inscripciones_regularidad') return 2000 + recargo;
     if (tabla === 'inscripciones_trackday') return 4000;
     if (tabla === 'inscripciones_picadas') return r.reinscripcion ? 500 : 1000;
     if (tabla === 'inscripciones_copiloto') return 1000;
@@ -1145,6 +1180,7 @@
       document.getElementById('eK_precinto_carburador').value = r.precinto_carburador || '';
       actualizarPrecintoEdit();
       document.getElementById('eK_numero_kart').value = r.numero_kart || '';
+      document.getElementById('eK_es_socio').value = String(!!r.es_socio);
     } else if (tabla === 'inscripciones_turismo') {
       document.getElementById('modalEditarNombre').textContent = r.nombre || '';
       document.getElementById('editSectionTurismo').style.display = '';
@@ -1161,6 +1197,7 @@
       document.getElementById('eT_cantidad_gomas').value = r.cantidad_gomas ?? '';
       document.getElementById('eT_cantidad_pastillas').value = r.cantidad_pastillas ?? '';
       document.getElementById('eT_cantidad_discos').value = r.cantidad_discos ?? '';
+      document.getElementById('eT_es_socio').value = String(!!r.es_socio);
     } else if (tabla === 'inscripciones_regularidad') {
       document.getElementById('modalEditarNombre').textContent = r.nombre_piloto || '';
       document.getElementById('editSectionRegularidad').style.display = '';
@@ -1174,6 +1211,7 @@
       document.getElementById('eR_modelo').value = r.modelo || '';
       document.getElementById('eR_anio').value = r.anio || '';
       document.getElementById('eR_numero_auto').value = r.numero_auto || '';
+      document.getElementById('eR_es_socio').value = String(!!r.es_socio);
     } else if (tabla === 'inscripciones_trackday') {
       document.getElementById('modalEditarNombre').textContent = r.nombre_conductor || '';
       document.getElementById('editSectionTrackDay').style.display = '';
@@ -1235,6 +1273,7 @@
         fecha_nacimiento: document.getElementById('eK_fecha_nacimiento').value || null,
         cilindrada: document.getElementById('eK_cilindrada').value || null,
         numero_kart: document.getElementById('eK_numero_kart').value.trim() || null,
+        es_socio: document.getElementById('eK_es_socio').value === 'true',
       });
       // Si no es SHIFTER 200cc standard o no está precintado, se limpian los datos que no aplican
       const esShifter = updates.cilindrada === 'SHIFTER 200cc standard';
@@ -1264,6 +1303,7 @@
         cantidad_gomas: parseInt(document.getElementById('eT_cantidad_gomas').value) || null,
         cantidad_pastillas: parseInt(document.getElementById('eT_cantidad_pastillas').value) || null,
         cantidad_discos: parseInt(document.getElementById('eT_cantidad_discos').value) || null,
+        es_socio: document.getElementById('eT_es_socio').value === 'true',
       });
     } else if (tabla === 'inscripciones_regularidad') {
       Object.assign(updates, {
@@ -1277,6 +1317,7 @@
         modelo: document.getElementById('eR_modelo').value.trim() || null,
         anio: document.getElementById('eR_anio').value.trim() || null,
         numero_auto: document.getElementById('eR_numero_auto').value.trim() || null,
+        es_socio: document.getElementById('eR_es_socio').value === 'true',
       });
     } else if (tabla === 'inscripciones_trackday') {
       Object.assign(updates, {
@@ -1416,7 +1457,7 @@
     document.getElementById('tbodyKarting').innerHTML = kData.length === 0
       ? '<tr><td colspan="13" class="empty">Sin inscripciones</td></tr>'
       : kData.map(r => `<tr class="${r.baja ? 'baja-row' : ''}">
-          <td>${val(r.nombre)}</td>
+          <td>${val(r.nombre)}${r.es_socio ? '<span class="badge badge-socio">Socio</span>' : ''}</td>
           <td style="font-size:0.8rem;color:var(--texto-muted)">${fmtCI(r.cedula)}</td>
           <td><span class="badge ${badgePago(r).cls}">${badgePago(r).label}</span></td>
           <td>${fmtFecha(r.fecha_carrera)}</td>
@@ -1430,7 +1471,7 @@
           <td>${transponderCell(r)}</td>
           <td><div class="acciones">
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-editar" onclick="abrirModalEditar('inscripciones_karting','${r.id}')">Modificar</button>` : ''}
-            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_karting','${r.id}','${r.nombre}',${r.con_recargo ? 4500 : 4000})">Pago</button>` : ''}
+            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_karting','${r.id}','${r.nombre}',${montoEsperado('inscripciones_karting', r)})">Pago</button>` : ''}
             ${esAdmin && r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-transponder" onclick="abrirModalTransponder('inscripciones_karting','${r.id}','${r.nombre}','${r.transponder||''}')">${r.transponder ? 'T: '+r.transponder : 'Transponder'}</button>` : ''}
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-baja" onclick="abrirModalBaja('inscripciones_karting','${r.id}','${r.nombre}')">Baja</button>` : esAdmin ? `${r.baja_motivo ? `<button class="btn-accion btn-motivo" onclick="mostrarMotivoBaja('inscripciones_karting','${r.id}')">Motivo</button>` : ''}<button class="btn-accion btn-alta" onclick="darAlta('inscripciones_karting','${r.id}','${r.nombre}')">Alta</button>` : '—'}
           </div></td>
@@ -1440,7 +1481,7 @@
     document.getElementById('tbodyTurismo').innerHTML = tData.length === 0
       ? '<tr><td colspan="13" class="empty">Sin inscripciones</td></tr>'
       : tData.map(r => `<tr class="${r.baja ? 'baja-row' : ''}">
-          <td>${val(r.nombre)}</td>
+          <td>${val(r.nombre)}${r.es_socio ? '<span class="badge badge-socio">Socio</span>' : ''}</td>
           <td style="font-size:0.8rem;color:var(--texto-muted)">${fmtCI(r.cedula)}</td>
           <td><span class="badge ${badgePago(r).cls}">${badgePago(r).label}</span></td>
           <td>${fmtFecha(r.fecha_carrera)}</td>
@@ -1454,7 +1495,7 @@
           <td>${transponderCell(r)}</td>
           <td><div class="acciones">
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-editar" onclick="abrirModalEditar('inscripciones_turismo','${r.id}')">Modificar</button>` : ''}
-            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_turismo','${r.id}','${r.nombre}',${r.con_recargo ? (r.categoria === 'TNS' ? 8500 : 6500) : (r.categoria === 'TNS' ? 8000 : 6000)})">Pago</button>` : ''}
+            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_turismo','${r.id}','${r.nombre}',${montoEsperado('inscripciones_turismo', r)})">Pago</button>` : ''}
             ${esAdmin && r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-transponder" onclick="abrirModalTransponder('inscripciones_turismo','${r.id}','${r.nombre}','${r.transponder||''}')">${r.transponder ? 'T: '+r.transponder : 'Transponder'}</button>` : ''}
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-baja" onclick="abrirModalBaja('inscripciones_turismo','${r.id}','${r.nombre}')">Baja</button>` : esAdmin ? `${r.baja_motivo ? `<button class="btn-accion btn-motivo" onclick="mostrarMotivoBaja('inscripciones_turismo','${r.id}')">Motivo</button>` : ''}<button class="btn-accion btn-alta" onclick="darAlta('inscripciones_turismo','${r.id}','${r.nombre}')">Alta</button>` : '—'}
           </div></td>
@@ -1464,7 +1505,7 @@
     document.getElementById('tbodyRegularidad').innerHTML = rData.length === 0
       ? '<tr><td colspan="14" class="empty">Sin inscripciones</td></tr>'
       : rData.map(r => `<tr class="${r.baja ? 'baja-row' : ''}">
-          <td>${val(r.nombre_piloto)}</td>
+          <td>${val(r.nombre_piloto)}${r.es_socio ? '<span class="badge badge-socio">Socio</span>' : ''}</td>
           <td style="font-size:0.8rem;color:var(--texto-muted)">${fmtCI(r.cedula_piloto)}</td>
           <td><span class="badge ${badgePago(r).cls}">${badgePago(r).label}</span></td>
           <td>${val(r.nombre_navegante)}</td>
@@ -1479,7 +1520,7 @@
           <td>${transponderCell(r)}</td>
           <td><div class="acciones">
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-editar" onclick="abrirModalEditar('inscripciones_regularidad','${r.id}')">Modificar</button>` : ''}
-            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_regularidad','${r.id}','${r.nombre_piloto}',${r.con_recargo ? 2500 : 2000})">Pago</button>` : ''}
+            ${esAdmin && !r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-pago" onclick="abrirModalPago('inscripciones_regularidad','${r.id}','${r.nombre_piloto}',${montoEsperado('inscripciones_regularidad', r)})">Pago</button>` : ''}
             ${esAdmin && r.pago_confirmado && !r.baja ? `<button class="btn-accion btn-transponder" onclick="abrirModalTransponder('inscripciones_regularidad','${r.id}','${r.nombre_piloto}','${r.transponder||''}')">${r.transponder ? 'T: '+r.transponder : 'Transponder'}</button>` : ''}
             ${esAdmin && !r.baja ? `<button class="btn-accion btn-baja" onclick="abrirModalBaja('inscripciones_regularidad','${r.id}','${r.nombre_piloto}')">Baja</button>` : esAdmin ? `${r.baja_motivo ? `<button class="btn-accion btn-motivo" onclick="mostrarMotivoBaja('inscripciones_regularidad','${r.id}')">Motivo</button>` : ''}<button class="btn-accion btn-alta" onclick="darAlta('inscripciones_regularidad','${r.id}','${r.nombre_piloto}')">Alta</button>` : '—'}
           </div></td>

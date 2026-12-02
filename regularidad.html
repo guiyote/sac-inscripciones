@@ -78,6 +78,16 @@
     .costo-divider { border: none; border-top: 1px solid var(--borde); margin: 0.75rem 0; }
     .costo-row { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 0.35rem; color: #ccc; }
     .costo-row strong { color: var(--blanco); font-size: 1.05rem; }
+    .costo-row .precios { display: flex; }
+    .costo-row .precios > * { width: 4.75rem; text-align: right; }
+    .costo-head { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 0.5rem; }
+    .costo-head .precios > *:last-child { color: #ff6b6b; }
+    .socio-item { display: flex; align-items: center; gap: 0.75rem; background: var(--gris-campo); border: 1px solid var(--borde); border-radius: 3px; padding: 0.75rem 1rem; cursor: pointer; transition: border-color 0.15s; text-transform: none; letter-spacing: 0; font-family: 'Barlow', sans-serif; }
+    .socio-item:hover { border-color: #555; }
+    .socio-item.checked { border-color: var(--rojo); background: rgba(204,0,0,0.06); }
+    .socio-item input { width: 18px; height: 18px; accent-color: var(--rojo); cursor: pointer; flex-shrink: 0; }
+    .socio-item .socio-txt { font-size: 0.95rem; color: var(--blanco); }
+    .socio-item .socio-sub { display: block; font-size: 0.75rem; color: var(--texto-muted); margin-top: 0.15rem; }
     .costo-note { font-size: 0.72rem; color: var(--texto-muted); margin-top: 0.6rem; line-height: 1.5; }
 
     .msg { display: none; padding: 1rem 1.25rem; border-radius: 3px; margin-top: 1rem; font-size: 0.9rem; line-height: 1.5; }
@@ -129,7 +139,8 @@
   <div id="formWrap" class="form-wrap">
     <div class="costo-info">
       <div class="costo-info-title">Inscripción</div>
-      <div class="costo-row"><span>Regularidad</span><strong>$2.000</strong></div>
+      <div class="costo-row costo-head"><span>2027</span><span class="precios"><span>No socio</span><span>Socio</span></span></div>
+      <div class="costo-row"><span>Regularidad</span><span class="precios"><strong>$3.000</strong><strong>$2.000</strong></span></div>
       <div class="costo-note">Incluye transponder</div>
       <hr class="costo-divider">
       <div class="costo-info-title" style="margin-top:0.25rem">Depósito bancario</div>
@@ -137,7 +148,7 @@
       <hr class="costo-divider">
       <div class="costo-note" style="display:flex;align-items:flex-start;gap:0.5rem;color:#e0a458">
         <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="1.8" style="flex-shrink:0;margin-top:0.15rem"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-        <span>Los valores publicados rigen hasta el <strong>jueves previo</strong> a cada fecha (para la 6ª fecha nocturna, hasta el <strong>miércoles 25/11</strong>). Inscripciones posteriores tienen un recargo de <strong>$500</strong>.</span>
+        <span>Los valores publicados rigen hasta el <strong>jueves previo</strong> a cada fecha. Inscripciones posteriores tienen un recargo de <strong>$500</strong>.</span>
       </div>
     </div>
     <div class="msg" id="avisoRecargo" style="display:none;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.4);color:#fde047;margin-bottom:1.5rem"></div>
@@ -209,6 +220,12 @@
         <div class="field">
           <label for="fecha_nacimiento_piloto">Fecha de nacimiento</label>
           <input type="date" id="fecha_nacimiento_piloto">
+        </div>
+        <div class="field">
+          <label class="socio-item" id="socioItem">
+            <input type="checkbox" id="es_socio" onchange="this.parentElement.classList.toggle('checked', this.checked)">
+            <span class="socio-txt">Soy socio del SAC<span class="socio-sub">Se verifica al momento del pago</span></span>
+          </label>
         </div>
       </div>
 
@@ -377,6 +394,7 @@
         anio: isNaN(anioVal) ? null : anioVal,
         numero_auto,
         con_recargo: calcularRecargo(fecha_carrera),
+        es_socio: document.getElementById('es_socio').checked,
       };
 
       const { error } = await sb.from('inscripciones_regularidad').insert([payload]);
@@ -389,6 +407,7 @@
         msgBox.className = 'msg success';
         msgBox.innerHTML = '¡Inscripción enviada! Éxitos y nos vemos el fin de semana.<br><br>Para confirmar tu pago transferí a:<br><strong>BROU · Salto Automóvil Club</strong><br>CA $ 001540985-00003';
         e.target.reset();
+        document.getElementById('socioItem').classList.remove('checked');
       }
 
       btn.disabled = false;
