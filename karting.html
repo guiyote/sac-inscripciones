@@ -399,7 +399,7 @@
       <div class="costo-info-title">Inscripción</div>
       <div class="costo-row costo-head"><span>2027</span><span class="precios"><span>No socio</span><span>Socio</span></span></div>
       <div class="costo-row"><span>Karting</span><span class="precios"><strong>$6.000</strong><strong>$5.000</strong></span></div>
-      <div class="costo-row"><span>Karting Niños <small style="color:var(--texto-muted);font-weight:400">hasta 14 años</small></span><span class="precios"><strong>$1.000</strong><strong>$1.000</strong></span></div>
+      <div class="costo-row"><span>Escuelita Kart <small style="color:var(--texto-muted);font-weight:400">menores</small></span><span class="precios"><strong>$1.000</strong><strong>$1.000</strong></span></div>
       <div class="costo-note">Incluye transponder</div>
       <hr class="costo-divider">
       <div class="costo-info-title" style="margin-top:0.25rem">Depósito bancario</div>
@@ -494,20 +494,16 @@
           <label>Cilindrada motor <span class="req">*</span></label>
           <div class="radio-group" id="cilindrada_group">
             <label class="radio-item" onclick="toggleRadio(this)">
-              <input type="radio" name="cilindrada" value="SHIFTER 200cc standard">
-              <span class="radio-label">SHIFTER 200cc standard</span>
+              <input type="radio" name="cilindrada" value="SHIFTER 4T 200CC standard / precintados">
+              <span class="radio-label">SHIFTER 4T 200CC standard / precintados</span>
             </label>
             <label class="radio-item" onclick="toggleRadio(this)">
-              <input type="radio" name="cilindrada" value="2 Tiempos 125cc">
-              <span class="radio-label">2 Tiempos 125cc</span>
+              <input type="radio" name="cilindrada" value="SHIFTER 4T libre">
+              <span class="radio-label">SHIFTER 4T libre</span>
             </label>
             <label class="radio-item" onclick="toggleRadio(this)">
-              <input type="radio" name="cilindrada" value="Estacionarios, Shifter 200 preparados">
-              <span class="radio-label">Estacionarios, Shifter 200 preparados</span>
-            </label>
-            <label class="radio-item" onclick="toggleRadio(this)">
-              <input type="radio" name="cilindrada" value="Niños (hasta 14 años)">
-              <span class="radio-label">Karting Niños (hasta 14 años)</span>
+              <input type="radio" name="cilindrada" value="Escuelita Kart (menores)">
+              <span class="radio-label">Escuelita Kart (menores)</span>
             </label>
           </div>
         </div>
@@ -589,15 +585,17 @@
     function toggleRadio(label) {
       document.querySelectorAll('#cilindrada_group .radio-item').forEach(el => el.classList.remove('checked'));
       label.classList.add('checked');
-      const esShifter = label.querySelector('input').value === 'SHIFTER 200cc standard';
+      const esShifter = label.querySelector('input').value === CAT_SHIFTER_STD;
       document.getElementById('precintoWrap').style.display = esShifter ? '' : 'none';
-      // Karting Niños: sin recargo ni descuento de socio
+      // Escuelita Kart: sin recargo ni descuento de socio
       const esNinos = label.querySelector('input').value === CAT_NINOS;
       document.getElementById('socioItem').parentElement.style.display = esNinos ? 'none' : '';
       actualizarAvisoRecargo();
     }
 
-    const CAT_NINOS = 'Niños (hasta 14 años)';
+    const CAT_NINOS = 'Escuelita Kart (menores)';
+    // Única categoría con motor precintado (número de motor + 4 precintos)
+    const CAT_SHIFTER_STD = 'SHIFTER 4T 200CC standard / precintados';
     function esCategoriaNinos() {
       return document.querySelector('input[name="cilindrada"]:checked')?.value === CAT_NINOS;
     }
@@ -656,7 +654,7 @@
       const PRECINTOS = ['precinto_tapa_valvula', 'precinto_tapa_cilindro', 'precinto_tapa_encendido', 'precinto_carburador'];
       let motor_precintado = null, numero_motor = null;
       const precintos = Object.fromEntries(PRECINTOS.map(k => [k, null]));
-      if (cilindrada === 'SHIFTER 200cc standard') {
+      if (cilindrada === CAT_SHIFTER_STD) {
         const precintadoVal = document.querySelector('input[name="motor_precintado"]:checked')?.value;
         if (!precintadoVal) {
           msgBox.className = 'msg error';

@@ -310,11 +310,16 @@
       <label>Cilindrada</label>
       <select id="eK_cilindrada" onchange="actualizarPrecintoEdit()">
         <option value="">Seleccioná...</option>
-        <option value="SHIFTER 200cc standard">SHIFTER 200cc standard</option>
-        <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
-        <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
-        <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
-        <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
+        <option value="SHIFTER 4T 200CC standard / precintados">SHIFTER 4T 200CC standard / precintados</option>
+        <option value="SHIFTER 4T libre">SHIFTER 4T libre</option>
+        <option value="Escuelita Kart (menores)">Escuelita Kart (menores)</option>
+        <optgroup label="Históricas (2026)">
+          <option value="SHIFTER 200cc standard">SHIFTER 200cc standard</option>
+          <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
+          <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
+          <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
+          <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
+        </optgroup>
       </select>
       <div id="eK_precintoWrap">
       <label>Motor precintado</label>
@@ -587,11 +592,16 @@
       <label>Categoría Karting</label>
       <select id="filtroKartCat">
         <option value="">Todas</option>
-        <option value="SHIFTER 200cc standard">SHIFTER 200cc standard</option>
-        <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
-        <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
-        <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
-        <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
+        <option value="SHIFTER 4T 200CC standard / precintados">SHIFTER 4T 200CC standard / precintados</option>
+        <option value="SHIFTER 4T libre">SHIFTER 4T libre</option>
+        <option value="Escuelita Kart (menores)">Escuelita Kart (menores)</option>
+        <optgroup label="Históricas (2026)">
+          <option value="SHIFTER 200cc standard">SHIFTER 200cc standard</option>
+          <option value="2 Tiempos 125cc">2 Tiempos 125cc</option>
+          <option value="Estacionarios, Shifter 200 preparados">Estacionarios, Shifter 200 preparados</option>
+          <option value="LIBRE (2T, Estacionarios, Shifter 200 preparados)">LIBRE (2T, Estacionarios, Shifter 200 preparados)</option>
+          <option value="Niños (hasta 14 años)">Karting Niños (hasta 14 años)</option>
+        </optgroup>
       </select>
     </div>
     <div class="filter-group">
@@ -955,7 +965,11 @@
     else alert(error.message && error.message.includes('Cupo lleno') ? 'No hay cupo para ese día.' : 'Error al dar de alta. Intentá nuevamente.');
   }
 
-  const KART_CAT_ORDEN = ['SHIFTER 200cc standard', '2 Tiempos 125cc', 'Estacionarios, Shifter 200 preparados', 'Niños (hasta 14 años)', 'LIBRE (2T, Estacionarios, Shifter 200 preparados)'];
+  // Categorías 2027 primero; las de 2026 quedan en los datos históricos
+  const KART_CAT_ORDEN = ['SHIFTER 4T 200CC standard / precintados', 'SHIFTER 4T libre', 'Escuelita Kart (menores)',
+    'SHIFTER 200cc standard', '2 Tiempos 125cc', 'Estacionarios, Shifter 200 preparados', 'Niños (hasta 14 años)', 'LIBRE (2T, Estacionarios, Shifter 200 preparados)'];
+  // Categorías con motor precintado (2027 y su equivalente 2026)
+  const KART_CATS_PRECINTO = ['SHIFTER 4T 200CC standard / precintados', 'SHIFTER 200cc standard'];
   function kartCatIndex(cat) {
     const i = KART_CAT_ORDEN.indexOf(cat);
     return i === -1 ? KART_CAT_ORDEN.length : i;
@@ -984,9 +998,9 @@
       `             Encendido ${r.precinto_tapa_encendido || '—'}   ·   Carburador ${r.precinto_carburador || '—'}`,
     ];
   }
-  // Modal de edición: los campos de precinto solo aplican a SHIFTER 200cc standard
+  // Modal de edición: los campos de precinto solo aplican a SHIFTER 4T 200CC standard (2026: SHIFTER 200cc standard)
   function actualizarPrecintoEdit() {
-    const esShifter = document.getElementById('eK_cilindrada').value === 'SHIFTER 200cc standard';
+    const esShifter = KART_CATS_PRECINTO.includes(document.getElementById('eK_cilindrada').value);
     const precintado = document.getElementById('eK_motor_precintado').value === 'true';
     document.getElementById('eK_precintoWrap').style.display = esShifter ? '' : 'none';
     document.getElementById('eK_precintoDatos').style.display = esShifter && precintado ? '' : 'none';
@@ -994,9 +1008,9 @@
 
   function kartBadgeClass(cilindrada) {
     if (cilindrada === '2 Tiempos 125cc') return 'badge-k-125';
-    if (cilindrada === 'Estacionarios, Shifter 200 preparados') return 'badge-k-preparados';
+    if (cilindrada === 'Estacionarios, Shifter 200 preparados' || cilindrada === 'SHIFTER 4T libre') return 'badge-k-preparados';
     if (cilindrada === 'LIBRE (2T, Estacionarios, Shifter 200 preparados)') return 'badge-baja';
-    if (cilindrada === KART_CAT_NINOS) return 'badge-k-ninos';
+    if (cilindrada === KART_CAT_NINOS || cilindrada === 'Niños (hasta 14 años)') return 'badge-k-ninos';
     return 'badge-karting';
   }
 
@@ -1011,8 +1025,8 @@
   }
 
   // Importe esperado de una inscripción pendiente (mismas tarifas que el botón Pago). Picadas online = anticipada
-  // Desde 2027: precio socio / no socio; recargo tardío +$500 (Karting Niños: precio fijo, sin recargo).
-  const KART_CAT_NINOS = 'Niños (hasta 14 años)';
+  // Desde 2027: precio socio / no socio; recargo tardío +$500 (Escuelita Kart: precio fijo, sin recargo).
+  const KART_CAT_NINOS = 'Escuelita Kart (menores)';
   const RECARGO_TARDIO = 500;
   const PRECIOS_2027 = {
     inscripciones_karting:     { noSocio: 6000,  socio: 5000 },
@@ -1276,8 +1290,8 @@
         numero_kart: document.getElementById('eK_numero_kart').value.trim() || null,
         es_socio: document.getElementById('eK_es_socio').value === 'true',
       });
-      // Si no es SHIFTER 200cc standard o no está precintado, se limpian los datos que no aplican
-      const esShifter = updates.cilindrada === 'SHIFTER 200cc standard';
+      // Si no es SHIFTER 4T 200CC standard o no está precintado, se limpian los datos que no aplican
+      const esShifter = KART_CATS_PRECINTO.includes(updates.cilindrada);
       const precintadoVal = document.getElementById('eK_motor_precintado').value;
       const precintado = esShifter && precintadoVal === 'true';
       const campoPrecinto = id => precintado ? (document.getElementById(id).value.trim() || null) : null;

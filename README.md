@@ -98,7 +98,7 @@ El sitio queda en: `https://guiyote.github.io/sac-inscripciones`
 ### Karting
 - Departamento (combo con los 19 departamentos de Uruguay)
 - Fecha de nacimiento
-- Cilindrada motor (radio button — una sola opción): Shifter 200cc standard / Shifter 125cc / Libre
+- Cilindrada motor (radio button — una sola opción): SHIFTER 4T 200CC standard / precintados · SHIFTER 4T libre · Escuelita Kart (menores)
 - Número de kart
 
 ### Turismo TNS/TMZ
