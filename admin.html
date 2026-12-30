@@ -274,7 +274,16 @@
 
     <label>Fecha de carrera</label>
     <select id="editFechaCarrera">
-      <optgroup label="Campeonato">
+      <optgroup label="Campeonato 2027">
+        <option value="2027-04-18">1º fecha — 17/18 Abril</option>
+        <option value="2027-05-09">2º fecha — 8/9 Mayo</option>
+        <option value="2027-06-20">3º fecha — 19/20 Junio</option>
+        <option value="2027-08-22">4º fecha — 21/22 Agosto</option>
+        <option value="2027-09-19">5º fecha — 18/19 Setiembre</option>
+        <option value="2027-10-16">6º fecha — 15/16 Octubre (nocturna)</option>
+        <option value="2027-11-13">7º fecha — 12/13 Noviembre (nocturna)</option>
+      </optgroup>
+      <optgroup label="Campeonato 2026 (histórico)">
         <option value="2026-04-26">1º fecha — 25/26 Abril</option>
         <option value="2026-06-14">2º fecha — 13/14 Junio</option>
         <option value="2026-08-09">3º fecha — 8/9 Agosto</option>
@@ -506,6 +515,7 @@
       <input type="date" id="eCP_fecha_nacimiento">
       <label>Día</label>
       <select id="eCP_dia">
+        <option value="viernes">Viernes (nocturnas)</option>
         <option value="sabado">Sábado</option>
         <option value="domingo">Domingo</option>
       </select>
@@ -541,8 +551,8 @@
 
 <div id="adminPanel">
   <div class="panel-header">
-    <h1>Inscripciones 2026</h1>
-    <p>Campeonato 150 años Farmacia Calero</p>
+    <h1>Inscripciones 2027</h1>
+    <p>Campeonato 2027</p>
   </div>
 
   <div style="background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
@@ -563,7 +573,16 @@
       <label>Fecha de carrera</label>
       <select id="filtroFecha">
         <option value="">Todas las fechas</option>
-        <optgroup label="Campeonato">
+        <optgroup label="Campeonato 2027">
+          <option value="2027-04-18">1º fecha — 17/18 Abril</option>
+          <option value="2027-05-09">2º fecha — 8/9 Mayo</option>
+          <option value="2027-06-20">3º fecha — 19/20 Junio</option>
+          <option value="2027-08-22">4º fecha — 21/22 Agosto</option>
+          <option value="2027-09-19">5º fecha — 18/19 Setiembre</option>
+          <option value="2027-10-16">6º fecha — 15/16 Octubre (nocturna)</option>
+          <option value="2027-11-13">7º fecha — 12/13 Noviembre (nocturna)</option>
+        </optgroup>
+        <optgroup label="Campeonato 2026 (histórico)">
           <option value="2026-04-26">1º fecha — 25/26 Abril</option>
           <option value="2026-06-14">2º fecha — 13/14 Junio</option>
           <option value="2026-08-09">3º fecha — 8/9 Agosto</option>
@@ -748,7 +767,7 @@
   </div>
 </div>
 
-<footer>Salto Automóvil Club &mdash; Panel Administrativo &mdash; 2026</footer>
+<footer>Salto Automóvil Club &mdash; Panel Administrativo &mdash; 2027</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -757,13 +776,21 @@
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const FECHAS = {
-    '2026-04-26': '1º — 25/26 Abril',
-    '2026-06-14': '2º — 13/14 Junio',
-    '2026-07-12': '— 11/12 Julio (reprog.)',
-    '2026-08-09': '3º — 8/9 Agosto',
-    '2026-09-20': '4º — 19/20 Setiembre',
-    '2026-10-25': '5º — 24/25 Octubre',
-    '2026-11-21': '6º — 27/28 Noviembre',
+    '2027-04-18': '1º — 17/18 Abril',
+    '2027-05-09': '2º — 8/9 Mayo',
+    '2027-06-20': '3º — 19/20 Junio',
+    '2027-08-22': '4º — 21/22 Agosto',
+    '2027-09-19': '5º — 18/19 Setiembre',
+    '2027-10-16': '6º — 15/16 Octubre',
+    '2027-11-13': '7º — 12/13 Noviembre',
+    // Históricas 2026
+    '2026-04-26': '1º — 25/26 Abril 2026',
+    '2026-06-14': '2º — 13/14 Junio 2026',
+    '2026-07-12': '— 11/12 Julio (reprog.) 2026',
+    '2026-08-09': '3º — 8/9 Agosto 2026',
+    '2026-09-20': '4º — 19/20 Setiembre 2026',
+    '2026-10-25': '5º — 24/25 Octubre 2026',
+    '2026-11-21': '6º — 27/28 Noviembre 2026',
   };
 
   const FECHAS_PICADAS = {
@@ -798,7 +825,7 @@
   function val(v) { return (v != null && v !== '') ? v : '—'; }
   function fmtMonto(v) { return v != null ? `$ ${Number(v).toLocaleString('es-UY')}` : '—'; }
   function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : '—'; }
-  function fmtDia(dia) { return dia === 'sabado' ? 'Sábado' : dia === 'domingo' ? 'Domingo' : '—'; }
+  function fmtDia(dia) { return { viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo' }[dia] || '—'; }
 
   // AUTH
   async function checkSession() {

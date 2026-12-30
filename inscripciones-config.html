@@ -165,6 +165,7 @@
       { clave: 'inscripciones_autopartes',  nombre: 'Autopartes' },
     ];
 
+    // 1º día = sábado (viernes en nocturnas) · 2º día = domingo (sábado en nocturnas)
     const CUPOS_CLAVES = ['cupos_copiloto_sabado', 'cupos_copiloto_domingo'];
 
     let isAdmin = false;
@@ -197,11 +198,11 @@
           ${cupos ? `
           <div class="cupos-row">
             <div class="cupos-field">
-              <label for="cupo-sabado">Cupos sábado</label>
+              <label for="cupo-sabado" title="Sábado en diurnas · viernes en nocturnas">Cupos 1º día</label>
               <input type="number" min="0" step="1" id="cupo-sabado" value="${valores['cupos_copiloto_sabado'] ?? ''}" ${isAdmin ? '' : 'disabled'}>
             </div>
             <div class="cupos-field">
-              <label for="cupo-domingo">Cupos domingo</label>
+              <label for="cupo-domingo" title="Domingo en diurnas · sábado en nocturnas">Cupos 2º día</label>
               <input type="number" min="0" step="1" id="cupo-domingo" value="${valores['cupos_copiloto_domingo'] ?? ''}" ${isAdmin ? '' : 'disabled'}>
             </div>
           </div>` : ''}

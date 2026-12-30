@@ -162,27 +162,28 @@
           <div class="select-wrap">
             <select id="fecha_carrera" required>
               <option value="" disabled>Seleccioná una fecha...</option>
-              <option value="2026-04-26" data-mes="4">1º fecha — 25/26 Abril 2026</option>
-              <option value="2026-06-14" data-mes="6">2º fecha — 13/14 Junio 2026</option>
-              <option value="2026-08-09" data-mes="8">3º fecha — 8/9 Agosto 2026</option>
-              <option value="2026-09-20" data-mes="9">4º fecha — 19/20 Setiembre 2026</option>
-              <option value="2026-10-25" data-mes="10">5º fecha — 24/25 Octubre 2026</option>
-              <option value="2026-11-21" data-mes="11">6º fecha — 27/28 Noviembre 2026</option>
+              <option value="2027-04-18" data-mes="4">1º fecha — 17/18 Abril 2027</option>
+              <option value="2027-05-09" data-mes="5">2º fecha — 8/9 Mayo 2027</option>
+              <option value="2027-06-20" data-mes="6">3º fecha — 19/20 Junio 2027</option>
+              <option value="2027-08-22" data-mes="8">4º fecha — 21/22 Agosto 2027</option>
+              <option value="2027-09-19" data-mes="9">5º fecha — 18/19 Setiembre 2027</option>
+              <option value="2027-10-16" data-mes="10">6º fecha — 15/16 Octubre 2027 · Nocturna</option>
+              <option value="2027-11-13" data-mes="11">7º fecha — 12/13 Noviembre 2027 · Nocturna</option>
             </select>
           </div>
         </div>
         <div class="field">
           <label>Día <span class="req">*</span></label>
           <div class="dia-grid" id="diaGrid">
-            <label class="dia-item" id="diaItemSabado">
-              <input type="radio" name="dia" id="diaSabado" value="sabado" required>
-              <span class="dia-nombre">Sábado</span>
-              <span class="dia-cupos" id="cuposSabado">Cargando cupos...</span>
+            <label class="dia-item" id="diaItem1">
+              <input type="radio" name="dia" id="dia1" value="sabado" required>
+              <span class="dia-nombre" id="diaNombre1">Sábado</span>
+              <span class="dia-cupos" id="cupos1">Cargando cupos...</span>
             </label>
-            <label class="dia-item" id="diaItemDomingo">
-              <input type="radio" name="dia" id="diaDomingo" value="domingo" required>
-              <span class="dia-nombre">Domingo</span>
-              <span class="dia-cupos" id="cuposDomingo">Cargando cupos...</span>
+            <label class="dia-item" id="diaItem2">
+              <input type="radio" name="dia" id="dia2" value="domingo" required>
+              <span class="dia-nombre" id="diaNombre2">Domingo</span>
+              <span class="dia-cupos" id="cupos2">Cargando cupos...</span>
             </label>
           </div>
         </div>
@@ -226,7 +227,7 @@
   </div>
 
   <footer>
-    Salto Automóvil Club &mdash; Autódromo de Salto, Uruguay &mdash; 2026
+    Salto Automóvil Club &mdash; Autódromo de Salto, Uruguay &mdash; 2027
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -251,17 +252,29 @@
       }
     })();
 
-    (async () => {
+    // Cada fecha tiene dos días. La fecha se guarda con su último día: si es sábado, es nocturna
+    // (viernes y sábado); si es domingo, diurna (sábado y domingo). Los cupos se configuran por
+    // 1º día (clave cupos_copiloto_sabado) y 2º día (cupos_copiloto_domingo), sin importar cuál es.
+    const DIA_NOMBRE = { viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo' };
+    function diasDeFecha(fecha_carrera) {
+      const nocturna = new Date(fecha_carrera + 'T00:00:00').getDay() === 6;
+      return nocturna ? ['viernes', 'sabado'] : ['sabado', 'domingo'];
+    }
+
+    // Devuelve [cupo 1º día, cupo 2º día]
+    async function cargarCupos() {
       const { data: cfgData } = await sb.from('configuracion')
         .select('clave, valor')
         .in('clave', ['cupos_copiloto_sabado', 'cupos_copiloto_domingo']);
       const cfg = {};
       (cfgData || []).forEach(r => { cfg[r.clave] = parseInt(r.valor) || 0; });
-      const cupoSabado = cfg['cupos_copiloto_sabado'] || 0;
-      const cupoDomingo = cfg['cupos_copiloto_domingo'] || 0;
+      return [cfg['cupos_copiloto_sabado'] || 0, cfg['cupos_copiloto_domingo'] || 0];
+    }
+
+    function pintarLeyenda(dias, cupos) {
       document.getElementById('leyendaCupo').innerHTML =
-        `Inscripción habilitada hasta el día de carreras. Cupo: <strong>${cupoSabado}</strong> por sábado y <strong>${cupoDomingo}</strong> por domingo.`;
-    })();
+        `Inscripción habilitada hasta el día de carreras. Cupo: <strong>${cupos[0]}</strong> el ${DIA_NOMBRE[dias[0]].toLowerCase()} y <strong>${cupos[1]}</strong> el ${DIA_NOMBRE[dias[1]].toLowerCase()}.`;
+    }
 
     document.getElementById('acepta_deslinde').addEventListener('change', function() {
       document.getElementById('deslindeItem').classList.toggle('checked', this.checked);
@@ -274,12 +287,17 @@
       });
     });
 
-    function pintarDia(dia, cupoMax, ocupados) {
+    function pintarDia(slot, dia, cupoMax, ocupados) {
       const disponibles = Math.max(cupoMax - ocupados, 0);
-      const sufijo = dia === 'sabado' ? 'Sabado' : 'Domingo';
-      const item = document.getElementById('diaItem' + sufijo);
-      const cuposEl = document.getElementById('cupos' + sufijo);
-      const input = document.getElementById('dia' + sufijo);
+      const item = document.getElementById('diaItem' + slot);
+      const cuposEl = document.getElementById('cupos' + slot);
+      const input = document.getElementById('dia' + slot);
+      if (input.value !== dia) {
+        input.value = dia;
+        input.checked = false;
+        item.classList.remove('checked');
+      }
+      document.getElementById('diaNombre' + slot).textContent = DIA_NOMBRE[dia];
       const lleno = disponibles <= 0;
       input.disabled = lleno;
       item.classList.toggle('full', lleno);
@@ -295,25 +313,21 @@
         .select('dia')
         .eq('fecha_carrera', fecha_carrera)
         .eq('baja', false);
-      return {
-        sabado: (data || []).filter(r => r.dia === 'sabado').length,
-        domingo: (data || []).filter(r => r.dia === 'domingo').length,
-      };
+      const ocupados = { viernes: 0, sabado: 0, domingo: 0 };
+      (data || []).forEach(r => { if (r.dia in ocupados) ocupados[r.dia]++; });
+      return ocupados;
     }
 
     async function actualizarCupos() {
       const fecha_carrera = document.getElementById('fecha_carrera').value;
       if (!fecha_carrera) return;
 
-      const { data: cfgData } = await sb.from('configuracion')
-        .select('clave, valor')
-        .in('clave', ['cupos_copiloto_sabado', 'cupos_copiloto_domingo']);
-      const cfg = {};
-      (cfgData || []).forEach(r => { cfg[r.clave] = parseInt(r.valor) || 0; });
+      const dias = diasDeFecha(fecha_carrera);
+      const cupos = await cargarCupos();
+      pintarLeyenda(dias, cupos);
 
       const ocupados = await contarOcupados(fecha_carrera);
-      pintarDia('sabado', cfg['cupos_copiloto_sabado'] || 0, ocupados.sabado);
-      pintarDia('domingo', cfg['cupos_copiloto_domingo'] || 0, ocupados.domingo);
+      dias.forEach((dia, i) => pintarDia(i + 1, dia, cupos[i], ocupados[dia]));
     }
 
     document.getElementById('fecha_carrera').addEventListener('change', actualizarCupos);
@@ -379,11 +393,7 @@
         return;
       }
 
-      const { data: cfgData } = await sb.from('configuracion')
-        .select('valor')
-        .eq('clave', 'cupos_copiloto_' + dia)
-        .single();
-      const cupoMax = parseInt(cfgData?.valor) || 0;
+      const cupoMax = (await cargarCupos())[diasDeFecha(fecha_carrera).indexOf(dia)] || 0;
       const ocupados = await contarOcupados(fecha_carrera);
 
       if (ocupados[dia] >= cupoMax) {
@@ -438,9 +448,7 @@
       let primeraHabilitada = null;
       Array.from(select.options).forEach(opt => {
         if (!opt.value) return;
-        // La 6ª fecha se guarda como 2026-11-21 pero se corre el 27/28 Nov
-        const FECHA_REAL = { '2026-11-21': '2026-11-28' };
-        const fecha = new Date((FECHA_REAL[opt.value] || opt.value) + 'T00:00:00');
+        const fecha = new Date(opt.value + 'T00:00:00');
         if (fecha >= hoy && fecha <= limite) {
           opt.disabled = false;
           if (!primeraHabilitada) primeraHabilitada = opt;

@@ -62,12 +62,15 @@ Dark theme with CSS custom properties defined in `:root` on each page:
 - `--gris-medio: #2d2d2d` — card/panel background
 - Fonts: `Barlow Condensed` (headings, labels, uppercase UI) and `Barlow` (body), loaded from Google Fonts
 
-## Championship dates 2026
+## Championship dates
 
-The date selector in all inscription forms is pre-populated with these race weekends:
-25-26 Apr · 13-14 Jun · 8-9 Aug · 19-20 Sep · 24-25 Oct · 27-28 Nov (Oct is diurna, Sat-Sun; Nov is nocturna, Fri-Sat — rescheduled from 20-21 Nov; DB value kept as `2026-11-21` so existing inscriptions stay linked)
+**2027 (tentativo, 7 fechas):** 17-18 Abr · 8-9 May · 19-20 Jun · 21-22 Ago · 18-19 Set · 15-16 Oct (nocturna, vie-sáb) · 12-13 Nov (nocturna, vie-sáb). Valor ISO en DB = último día de la fecha (`2027-04-18`, `2027-05-09`, `2027-06-20`, `2027-08-22`, `2027-09-19`, `2027-10-16`, `2027-11-13`). Las nocturnas vencen el miércoles previo (`LIMITE_ESPECIAL` en karting/turismo/regularidad y `limite` en el calendario del home); el resto, el jueves previo.
 
-The current month's date is pre-selected dynamically in JS.
+Los formularios públicos (karting, turismo, regularidad, copiloto, trackday, autopartes) solo ofrecen 2027; cada fecha se habilita 30 días antes. `admin.html` y `stock.html` ofrecen 2027 y 2026 (histórico) en filtros y selects; las etiquetas 2026 llevan el año.
+
+Copiloto: cada fecha tiene dos días; si `fecha_carrera` cae sábado es nocturna (viernes y sábado), si cae domingo es diurna (sábado y domingo). Se detecta solo, en copiloto.html y en el trigger. Los cupos son por posición del día, iguales para nocturnas y diurnas: 1º día = `cupos_copiloto_sabado`, 2º día = `cupos_copiloto_domingo` (en inscripciones-config.html: "Cupos 1º día / 2º día"). El valor `viernes` requiere `sql/supabase_copiloto_viernes.sql` (después de `supabase_copiloto_cupos.sql`).
+
+**2026 (histórico):** 25-26 Apr · 13-14 Jun · 8-9 Aug · 19-20 Sep · 24-25 Oct · 27-28 Nov (nocturna; DB value `2026-11-21`, rescheduled from 20-21 Nov).
 
 ## Precios 2027
 
@@ -79,7 +82,7 @@ Each inscription form checks for duplicates before INSERT by querying for matchi
 
 ## Resultados del campeonato
 
-`resultados.html` muestra el Campeonato TNS y los resultados de cada fecha a partir de JSON estáticos en `resultados/2026/` (sin Supabase). Para publicar una fecha nueva: crear `fecha-N.json` a partir del PDF oficial (mismo formato que las anteriores) y agregar `N` en `index.json`. El home toma de ahí el podio (top 3) del campeonato. Totales, posiciones y lastre se copian del PDF, no se calculan. Los PDFs fuente van en `pdfs/` (ignorado por git). La última fecha de la temporada lleva `"final": true`: resultados.html oculta el lastre y muestra el campeón, y el home muestra el banner de fin de temporada (`#temporadaFin`, con el nombre completo del campo `campeon`) y el sello "Campeonato finalizado" sobre el calendario. Los pilotos pueden tener `evento` (puntos por presencia en la coronación) y puntajes con decimales.
+`resultados.html` muestra el Campeonato TNS y los resultados de cada fecha a partir de JSON estáticos en `resultados/<año>/` (sin Supabase). La temporada en curso es la primera de `ANIOS` en resultados.html (y `TEMPORADA` en index.html); `resultados.html?anio=2026` muestra una histórica. Mientras la temporada en curso no tenga fechas (`index.json` con `fechas: []`), el home muestra en la tarjeta de Resultados el campeonato final del año anterior, sin banner. Para publicar una fecha nueva: crear `fecha-N.json` a partir del PDF oficial (mismo formato que las anteriores) y agregar `N` en `index.json`. El home toma de ahí el podio (top 3) del campeonato. Totales, posiciones y lastre se copian del PDF, no se calculan. Los PDFs fuente van en `pdfs/` (ignorado por git). La última fecha de la temporada lleva `"final": true`: resultados.html oculta el lastre y muestra el campeón, y el home muestra el banner de fin de temporada (`#temporadaFin`, con el nombre completo del campo `campeon`) y el sello "Campeonato finalizado" sobre el calendario. Los pilotos pueden tener `evento` (puntos por presencia en la coronación) y puntajes con decimales.
 
 ## Reglamentos
 

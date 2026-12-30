@@ -1,6 +1,6 @@
 # SAC Inscripciones
 
-Sitio de inscripciones y gestión del Campeonato Regional 2026 del Salto Automóvil Club.
+Sitio de inscripciones y gestión del Campeonato 2027 del Salto Automóvil Club.
 
 ## Estructura de archivos
 
@@ -155,17 +155,17 @@ Solo para repuestos TNS/TMZ. Artículos fijos con precio en dólares:
 - Botón de pago en historial para salidas pendientes de cobro
 - Historial de movimientos con filtros por artículo, tipo y estado de pago
 
-## Fechas del campeonato 2026
+## Fechas del campeonato 2027 (tentativo)
 
-| # | Fechas |
-|---|---|
-| 1º | 25 / 26 Abril |
-| 2º | 13 / 14 Junio |
-| 3º | 11 / 12 Julio |
-| 4º | 15 / 16 Agosto |
-| 5º | 12 / 13 Setiembre |
-| 6º | 17 / 18 Octubre |
-| 7º | 28 / 29 Noviembre |
+| # | Fechas | |
+|---|---|---|
+| 1º | 17 / 18 Abril | sáb-dom |
+| 2º | 8 / 9 Mayo | sáb-dom |
+| 3º | 19 / 20 Junio | sáb-dom |
+| 4º | 21 / 22 Agosto | sáb-dom |
+| 5º | 18 / 19 Setiembre | sáb-dom |
+| 6º | 15 / 16 Octubre | vie-sáb, nocturna |
+| 7º | 12 / 13 Noviembre | vie-sáb, nocturna |
 
 ## Desarrollo local
 

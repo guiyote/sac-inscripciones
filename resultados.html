@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAC - Resultados 2026</title>
+  <title>SAC - Resultados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -86,6 +86,11 @@
     }
     .hero h1 em { font-style: normal; color: var(--rojo); }
     .hero-sub { color: var(--texto-muted); font-size: 1rem; letter-spacing: 1px; }
+    .hero-sub em { font-style: normal; color: var(--rojo); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+    .anios { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.9rem; }
+    .anios a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; color: var(--texto-muted); text-decoration: none; padding: 0.2rem 0.7rem; border: 1px solid #333; border-radius: 2px; }
+    .anios a.activo { color: #fff; border-color: var(--rojo); }
+    .estado a { color: var(--rojo); }
 
     .stripe {
       height: 6px;
@@ -292,8 +297,9 @@
   </header>
 
   <div class="hero">
-    <h1>Resultados <em>2026</em></h1>
-    <p class="hero-sub">Campeonato Turismo Nacional SAC (TNS)</p>
+    <h1>Resultados <em id="heroAnio"></em></h1>
+    <p class="hero-sub" id="heroSub">Campeonato Turismo Nacional SAC (TNS)</p>
+    <nav class="anios" id="anios"></nav>
   </div>
 
   <div class="stripe"></div>
@@ -308,7 +314,15 @@
   </footer>
 
   <script>
-    const BASE = 'resultados/2026/';
+    // Temporadas con carpeta en resultados/, la más nueva primero. ?anio=2026 muestra una histórica.
+    const ANIOS = [2027, 2026];
+    const ANIO = ANIOS.includes(+new URLSearchParams(location.search).get('anio'))
+      ? +new URLSearchParams(location.search).get('anio') : ANIOS[0];
+    const BASE = `resultados/${ANIO}/`;
+    document.title = `SAC - Resultados ${ANIO}`;
+    document.getElementById('heroAnio').textContent = ANIO;
+    document.getElementById('anios').innerHTML = ANIOS.map(a =>
+      `<a href="resultados.html${a === ANIOS[0] ? '' : `?anio=${a}`}"${a === ANIO ? ' class="activo"' : ''}>${a}</a>`).join('');
     let FECHAS = [];   // [{ fecha, label, lugar, categorias }]
 
     const ESPECIALES = {
@@ -478,7 +492,7 @@
       const campeon = ultima.final ? `<div class="campeon">
           <span class="campeon-copa" aria-hidden="true">🏆</span>
           <div>
-            <span class="campeon-label">Campeón TNS 2026</span>
+            <span class="campeon-label">Campeón TNS ${ANIO}</span>
             <span class="campeon-nombre"><span class="num">#${lider.n}</span>${esc(lider.piloto)}</span>
             <span class="campeon-pts">${fmt(lider.total)} puntos · ${fmt(lider.total - tabla[1].total)} de ventaja</span>
           </div>
@@ -486,7 +500,7 @@
 
       return `<section class="bloque">
         <div class="bloque-titulo">
-          <h2>Campeonato TNS 2026</h2>
+          <h2>Campeonato TNS ${ANIO}</h2>
           <span class="meta">${ultima.final ? `Posiciones finales · ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}` : `Tras la ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}`}</span>
         </div>
         ${campeon}
@@ -544,7 +558,16 @@
         const idx = await cargarJSON('index.json');
         FECHAS = await Promise.all(idx.fechas.map(n => cargarJSON(`fecha-${n}.json`)));
         FECHAS.sort((a, b) => a.fecha - b.fecha);
-        if (!FECHAS.length) throw new Error('sin fechas');
+        if (!FECHAS.length) {
+          const anterior = ANIOS[ANIOS.indexOf(ANIO) + 1];
+          document.getElementById('contenido').innerHTML =
+            `<p class="estado">La temporada ${ANIO} todavía no empezó. Los resultados se publican después de cada fecha.` +
+            (anterior ? `<br><br><a href="resultados.html?anio=${anterior}">Ver campeonato ${anterior}</a>` : '') + '</p>';
+          return;
+        }
+        if (FECHAS[FECHAS.length - 1].final) {
+          document.getElementById('heroSub').insertAdjacentHTML('beforeend', ' · <em>Finalizado</em>');
+        }
         render();
       } catch (e) {
         console.error(e);
