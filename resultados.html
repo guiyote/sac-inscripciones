@@ -86,7 +86,8 @@
     }
     .hero h1 em { font-style: normal; color: var(--rojo); }
     .hero-sub { color: var(--texto-muted); font-size: 1rem; letter-spacing: 1px; }
-    .hero-sub em { font-style: normal; color: var(--rojo); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+    .badge-finalizado { display: inline-block; margin-left: 0.6rem; padding: 0.1rem 0.55rem; border: 2px solid rgba(204,0,0,0.65); border-radius: 3px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: #e62828; vertical-align: middle; line-height: 1.3; }
+    .badge-finalizado[hidden] { display: none; }
     .anios { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.9rem; }
     .anios a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; color: var(--texto-muted); text-decoration: none; padding: 0.2rem 0.7rem; border: 1px solid #333; border-radius: 2px; }
     .anios a.activo { color: #fff; border-color: var(--rojo); }
@@ -298,7 +299,7 @@
 
   <div class="hero">
     <h1>Resultados <em id="heroAnio"></em></h1>
-    <p class="hero-sub" id="heroSub">Campeonato Turismo Nacional SAC (TNS)</p>
+    <p class="hero-sub">Campeonato Turismo Nacional SAC (TNS)</p>
     <nav class="anios" id="anios"></nav>
   </div>
 
@@ -500,7 +501,7 @@
 
       return `<section class="bloque">
         <div class="bloque-titulo">
-          <h2>Campeonato TNS ${ANIO}</h2>
+          <h2>Campeonato TNS ${ANIO}${ultima.final ? '<span class="badge-finalizado">Finalizado</span>' : ''}</h2>
           <span class="meta">${ultima.final ? `Posiciones finales · ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}` : `Tras la ${ordinal(ultima.fecha)} Fecha · ${esc(ultima.label)}`}</span>
         </div>
         ${campeon}
@@ -564,9 +565,6 @@
             `<p class="estado">La temporada ${ANIO} todavía no empezó. Los resultados se publican después de cada fecha.` +
             (anterior ? `<br><br><a href="resultados.html?anio=${anterior}">Ver campeonato ${anterior}</a>` : '') + '</p>';
           return;
-        }
-        if (FECHAS[FECHAS.length - 1].final) {
-          document.getElementById('heroSub').insertAdjacentHTML('beforeend', ' · <em>Finalizado</em>');
         }
         render();
       } catch (e) {
